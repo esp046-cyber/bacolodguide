@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bacolod Guide - City of Smiles</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #FDB913 0%, #F47920 100%);
+            color: #2C1810;
+            overflow-x: hidden;
+            padding-bottom: 70px;
+        }
+
+        /* Header with Filipino/Bacolod styling */
+        .header {
+            background: linear-gradient(180deg, #C8102E 0%, #A00D26 100%);
+            color: white;
+            padding: 1% 1% 2% 1%;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #FDB913, #F47920, #FDB913);
+        }
+
+        .header h1 {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 1%;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header .tagline {
+            font-size: 0.75em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        /* Navigation tabs */
+        .nav-tabs {
+            display: flex;
+            background: white;
+            margin: 1%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 3% 1%;
+            text-align: center;
+            background: white;
+            border: none;
+            font-size: 0.8em;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-tab.active {
+            color: #C8102E;
+            background: #FFF8E7;
+            border-bottom-color: #FDB913;
+        }
+
+        /* Content sections */
+        .content {
+            margin: 1%;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Card styling with Filipino patterns */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 3% 3% 3% 3%;
+            margin-bottom: 2%;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+            border-left: 4px solid #FDB913;
+            position: relative;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, transparent 50%, #FFF8E7 50%);
+            opacity: 0.5;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2%;
+            gap: 2%;
+        }
+
+        .card-icon {
+            font-size: 1.8em;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .card-title {
+            font-size: 1em;
+            font-weight: 700;
+            color: #C8102E;
+            flex: 1;
+        }
+
+        .card-subtitle {
+            font-size: 0.75em;
+            color: #888;
+            font-style: italic;
+            margin-bottom: 2%;
+        }
+
+        .card-content {
+            font-size: 0.85em;
+            line-height: 1.5;
+            color: #444;
+        }
+
+        .card-content ul {
+            margin: 2% 0 2% 4%;
+        }
+
+        .card-content li {
+            margin-bottom: 1%;
+        }
+
+        /* Category badges */
+        .badge {
+            display: inline-block;
+            padding: 1% 3%;
+            background: linear-gradient(135deg, #FDB913, #F47920);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.7em;
+            font-weight: 600;
+            margin: 1% 1% 1% 0;
+        }
+
+        /* Info boxes */
+        .info-box {
+            background: linear-gradient(135deg, #FFF8E7, #FFE8CC);
+            border-left: 4px solid #F47920;
+            padding: 3%;
+            margin: 2% 0;
+            border-radius: 8px;
+            font-size: 0.8em;
+        }
+
+        .info-box strong {
+            color: #C8102E;
+        }
+
+        /* Bottom navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 2% 1%;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+            border-top: 2px solid #FDB913;
+        }
+
+        .bottom-nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 1%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .bottom-nav-item.active {
+            background: #FFF8E7;
+            color: #C8102E;
+        }
+
+        .bottom-nav-icon {
+            font-size: 1.5em;
+            display: block;
+            margin-bottom: 1%;
+        }
+
+        .bottom-nav-label {
+            font-size: 0.65em;
+            font-weight: 600;
+        }
+
+        /* Quick links */
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2%;
+            margin: 2% 0;
+        }
+
+        .quick-link {
+            background: linear-gradient(135deg, #C8102E, #A00D26);
+            color: white;
+            padding: 4%;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 0.85em;
+            font-weight: 600;
+            box-shadow: 0 3px 8px rgba(200, 16, 46, 0.3);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .quick-link:active {
+            transform: scale(0.95);
+        }
+
+        .quick-link-icon {
+            font-size: 2em;
+            display: block;
+            margin-bottom: 2%;
+        }
+
+        /* Emergency button */
+        .emergency-btn {
+            background: linear-gradient(135deg, #DC143C, #C8102E);
+            color: white;
+            padding: 4%;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.9em;
+            margin: 2% 0;
+            box-shadow: 0 4px 12px rgba(220, 20, 60, 0.4);
+            cursor: pointer;
+        }
+
+        .emergency-btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>🏙️ BACOLOD CITY GUIDE</h1>
+        <div class="tagline">City of Smiles • Masskara Capital of the Philippines</div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+        <button class="nav-tab active" onclick="showSection('home')">Home</button>
+        <button class="nav-tab" onclick="showSection('food')">Kain</button>
+        <button class="nav-tab" onclick="showSection('places')">Pasyalan</button>
+        <button class="nav-tab" onclick="showSection('info')">Info</button>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+        <!-- HOME SECTION -->
+        <div id="home" class="section active">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">👋</div>
+                    <div class="card-title">Maayong Pag-abot sa Bacolod!</div>
+                </div>
+                <div class="card-content">
+                    Welcome to the City of Smiles! Bacolod is the capital of Negros Occidental, known for its sweet people, delicious chicken inasal, world-famous MassKara Festival, and rich sugar plantation heritage. With a population of over 600,000, it's one of the most livable cities in the Philippines.
+                </div>
+            </div>
+
+            <div class="quick-links">
+                <div class="quick-link" onclick="showSection('food')">
+                    <span class="quick-link-icon">🍗</span>
+                    Best Inasal
+                </div>
+                <div class="quick-link" onclick="showSection('places')">
+                    <span class="quick-link-icon">🏛️</span>
+                    The Ruins
+                </div>
+                <div class="quick-link" onclick="showSection('places')">
+                    <span class="quick-link-icon">🎭</span>
+                    MassKara
+                </div>
+                <div class="quick-link" onclick="showSection('info')">
+                    <span class="quick-link-icon">🚕</span>
+                    Transport
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🏙️</div>
+                    <div class="card-title">About Bacolod City</div>
+                </div>
+                <div class="card-content">
+                    <strong>History:</strong> Founded in 1755, Bacolod became a city in 1938. The name comes from "bakolod" meaning "stony hill". During the Spanish era, it was a small fishing village that grew into a major sugar-producing hub. The city prospered in the 1800s-1900s when sugar barons built grand ancestral houses.<br><br>
+                    
+                    <strong>The Sugar Baron Era:</strong> In the late 1800s, wealthy hacienderos (plantation owners) transformed Bacolod into the "Paris of Negros". They built European-style mansions (like The Ruins), sent children to study abroad, and created a sophisticated lifestyle. This heritage is still visible in Silay's ancestral houses.<br><br>
+                    
+                    <strong>World War II Impact:</strong> Japanese occupation (1942-1945) significantly affected Bacolod. Many ancestral homes were destroyed, including The Ruins which was burned to prevent Japanese use. The city rebuilt stronger after liberation.<br><br>
+                    
+                    <strong>Modern Era:</strong> Post-war recovery focused on sugar industry modernization. In 1980s, the MassKara Festival was created during economic crisis to lift spirits - symbolizing resilience through smiles despite hardships. Today, Bacolod is a modern, progressive city while preserving heritage.<br><br>
+                    
+                    <strong>Economy:</strong> Known as the "Sugar Bowl of the Philippines" - sugar industry drives the economy (60% of national production). Also: tourism, IT-BPO outsourcing (growing sector with call centers), real estate development, retail, agriculture (organic farming, prawns), and food manufacturing.<br><br>
+                    
+                    <strong>Population & Demographics:</strong> Over 600,000 residents in city proper, 2.5M+ in Greater Bacolod Metro Area. Predominantly Visayan (Ilonggo), with Chinese-Filipino, Spanish-Filipino communities. Hiligaynon is main language, English widely spoken, Filipino understood.<br><br>
+                    
+                    <strong>Culture:</strong> Mix of Hiligaynon traditions, Spanish colonial influence, American period legacy, and modern Filipino lifestyle. Famous for warm hospitality ("City of Smiles" isn't just marketing - locals genuinely smile!), strong family values, religious devotion (90% Catholic), and love of fiestas.<br><br>
+                    
+                    <strong>Sister Cities:</strong> International partnerships with cities in USA, Japan, China, and Australia promote cultural exchange and economic cooperation.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🎭</div>
+                    <div class="card-title">The MassKara Festival - In Depth</div>
+                </div>
+                <div class="card-content">
+                    <strong>Origin Story (1980):</strong> Created during Negros' darkest hour - sugar industry crash caused widespread unemployment and poverty. A tragic ferry accident killed many Negrenses. Despite hardship, local artists created a festival of SMILING masks (MassKara = "many faces") to symbolize resilience and hope.<br><br>
+                    
+                    <strong>When:</strong> Third week of October (typically Oct 15-25), culminating on 4th Sunday nearest October 19 (Bacolod Charter Day). Peak events on final weekend.<br><br>
+                    
+                    <strong>Main Events Schedule:</strong><br>
+                    • <strong>Opening Salvo</strong> - First weekend, street party kickoff<br>
+                    • <strong>MassKara Queen Pageant</strong> - Mid-week, beauty and advocacy<br>
+                    • <strong>Street Dancing Competition</strong> - Saturday morning, schools and barangays compete. THIS IS THE MAIN EVENT! Elaborate costumes, choreographed dances, massive crowds. Starts 8AM at Lacson Street.<br>
+                    • <strong>Arena Competition</strong> - Saturday evening, finalists perform at Panaad Stadium. Ticketed event (₱100-500).<br>
+                    • <strong>Electric MassKara</strong> - Saturday night, Lacson Street transforms into huge street party with DJs, floats, food stalls, thousands of people dancing. Goes until 3-4AM!<br>
+                    • <strong>Final Street Party</strong> - Sunday, closing celebration<br><br>
+                    
+                    <strong>Other Festival Activities:</strong><br>
+                    • MassKara Village - Trade fair, food vendors, exhibits. Capitol Lagoon grounds.<br>
+                    • MassKarADT - Art, design, technology exhibits<br>
+                    • Food Festival - Local delicacies competition<br>
+                    • Fun Runs - Multiple running events<br>
+                    • Sports Tournaments - Basketball, volleyball, etc.<br>
+                    • Live Band Concerts - Local and national artists<br>
+                    • Fireworks Display - Nightly at Capitol Lagoon<br><br>
+                    
+                    <strong>The Iconic Masks:</strong> Colorful, smiling masks with intricate designs, feathers, sequins, and beads. Symbolize happiness despite adversity. You can buy souvenir masks (₱200-5,000) at festival grounds, malls, and pasalubong shops.<br><br>
+                    
+                    <strong>Attending Tips:</strong><br>
+                    • Book hotels 6+ months early (prices triple, fully booked)<br>
+                    • Arrive at street dancing by 6AM for good viewing spots<br>
+                    • Wear comfortable shoes, light clothes, bring umbrella/hat<br>
+                    • Stay hydrated - vendors everywhere but bring water<br>
+                    • Keep valuables secure in crowds<br>
+                    • Download event schedule from tourism website<br>
+                    • Best viewing: Lacson Street (main stage), Capitol grounds<br>
+                    • Traffic is INSANE - use Grab or walk to avoid gridlock<br>
+                    • Many restaurants fully booked - have backup plans<br><br>
+                    
+                    <strong>Cost Estimate for MassKara Weekend:</strong><br>
+                    • Hotel: ₱5,000-15,000 (3 nights, peak rates)<br>
+                    • Food: ₱2,000-4,000 (street food to restaurants)<br>
+                    • Transportation: ₱500-1,000 (Grab, jeepney)<br>
+                    • Events: Free (street dancing) to ₱500 (arena)<br>
+                    • Souvenirs: ₱500-2,000 (masks, shirts, etc.)<br>
+                    • TOTAL: ₱8,000-22,000 per person for the weekend
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🏛️</div>
+                    <div class="card-title">Bacolod's Best Ancestral Houses</div>
+                </div>
+                <div class="card-content">
+                    <strong>In Bacolod City:</strong><br>
+                    • <strong>Lacson Ruins</strong> - Already covered, most famous!<br>
+                    • <strong>Pope John Paul II Tower</strong> - Near The Ruins, observation deck. ₱50 entrance.<br><br>
+                    
+                    <strong>In Silay (Paris of Negros):</strong><br>
+                    • <strong>Balay Negrense</strong> - Fully restored sugar baron mansion, museum of upper-class life (1900s). Antique furniture, vintage photos, period clothing. Guided tour included. Open Tue-Sun 10AM-6PM. ₱60 adults, ₱40 students. Cinco de Noviembre Street.<br><br>
+                    
+                    • <strong>Bernardino Jalandoni Museum</strong> - "The Pink House", art gallery in ancestral home. Colonial furniture, religious artifacts, paintings by Ramon Hofileña. Open Tue-Sat 9AM-5PM. ₱50 entrance. Rizal Street.<br><br>
+                    
+                    • <strong>Hofileña Ancestral House</strong> - Private home with extensive antique collection. Santos (saint statues), religious art, furniture from 17th-19th centuries. Tours by appointment only. Call ahead: (034) 495-0824. Cinco de Noviembre Street.<br><br>
+                    
+                    • <strong>Manuel Hofileña Ancestral House</strong> - Another Hofileña mansion with art collection. Visit by appointment.<br><br>
+                    
+                    • <strong>Balay Senas</strong> - Traditional Visayan architecture, simpler than grand mansions but authentic. Sometimes hosts cultural events.<br><br>
+                    
+                    • <strong>Maria Ledesma Golez Ancestral House</strong> - Beautiful example of bahay na bato (stone house) architecture.<br><br>
+                    
+                    <strong>Architecture Styles:</strong> Most are "Antillean" style - combination of Spanish colonial, American tropical, and Filipino indigenous features. Characteristics: sliding capiz shell windows, ventanillas (small windows), wide verandas, high ceilings, hardwood floors, Spanish tiles.<br><br>
+                    
+                    <strong>Self-Guided Walking Tour:</strong> Start at San Diego Pro Cathedral → walk down Cinco de Noviembre St (main heritage street) → see 6+ ancestral houses in 1km stretch → end at Balay Negrense. Takes 2-3 hours. Get map from Silay tourism office near cathedral.<br><br>
+                    
+                    <strong>Guided Heritage Tours:</strong> Available through hotels or tourism office. ₱500-1,000 per person, includes transport from Bacolod, entrance fees, guide. 4-5 hours total.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📅</div>
+                    <div class="card-title">Must-Experience Events</div>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li><strong>MassKara Festival</strong> - Every October (3rd weekend), street dancing with elaborate masks and costumes. Celebrates resilience and happiness. Highlights include Electric MassKara and street parties along Lacson Street.</li>
+                        <li><strong>Panaad sa Negros</strong> - April, week-long festival showcasing all 13 cities and 19 municipalities of Negros Occidental with pavilions, products, and cultural shows.</li>
+                        <li><strong>Bacolaodiat Festival</strong> - December, celebrating Bacolod's charter day with cultural performances and trade fairs.</li>
+                        <li><strong>Dinagsa Festival</strong> - January in Cadiz City (2 hours north), honoring Señor Sto. Niño.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🎪</div>
+                    <div class="card-title">Annual Events Calendar</div>
+                </div>
+                <div class="card-content">
+                    <strong>JANUARY:</strong><br>
+                    • <strong>Dinagsa Festival (Cadiz)</strong> - 3rd weekend, Sto. Niño celebration with boat races, street dancing<br>
+                    • New Year's celebrations continue into early January<br>
+                    • Cool weather perfect for travel<br><br>
+
+                    <strong>FEBRUARY:</strong><br>
+                    • Chinese New Year celebrations in Chinatown area<br>
+                    • Valentine's Day - restaurants offer special menus<br>
+                    • Love Month cultural events<br><br>
+
+                    <strong>MARCH:</strong><br>
+                    • Summer season begins - beach trips peak<br>
+                    • School breaks - family travel season<br>
+                    • Various town fiestas throughout Negros<br><br>
+
+                    <strong>APRIL:</strong><br>
+                    • <strong>Panaad sa Negros Festival</strong> - Full week in mid-April at Panaad Park. MAJOR EVENT! All 32 towns/cities of Negros Occidental showcase culture, products, food in dedicated pavilions. Cultural competitions, exhibits, trade fair. Free entrance. Must-see if you're here in April!<br>
+                    • Holy Week (Semana Santa) - Religious processions, church services. Many businesses closed Thu-Sat.<br>
+                    • Summer heat peaks (33-35°C)<br><br>
+
+                    <strong>MAY:</strong><br>
+                    • <strong>Flores de Mayo</strong> - Month-long religious celebration, culminates in Santacruzan parades<br>
+                    • Various town fiestas<br>
+                    • Last month of peak summer season<br><br>
+
+                    <strong>JUNE-AUGUST:</strong><br>
+                    • Rainy season begins<br>
+                    • Fewer tourists, lower hotel rates<br>
+                    • Brief afternoon rains<br>
+                    • Various barangay and school events<br><br>
+
+                    <strong>SEPTEMBER:</strong><br>
+                    • MassKara preparation activities begin<br>
+                    • Back-to-school season<br>
+                    • Occasional typhoons<br><br>
+
+                    <strong>OCTOBER:</strong><br>
+                    • <strong>MASSKARA FESTIVAL</strong> - THE BIG ONE! 3rd-4th week. City transforms. Street dancing, competitions, Electric MassKara, concerts, food festivals. BOOK EARLY!<br>
+                    • Peak tourist season<br>
+                    • Hotels 3x normal price, fully booked<br>
+                    • Best time to experience Bacolod culture<br><br>
+
+                    <strong>NOVEMBER:</strong><br>
+                    • All Saints' Day (Nov 1) - Cemetery visits, candle lighting<br>
+                    • Start of sugar milling season (November-May)<br>
+                    • Weather cooling down<br>
+                    • Excellent travel weather begins<br><br>
+
+                    <strong>DECEMBER:</strong><br>
+                    • <strong>Bacolaodiat Festival</strong> - Charter Day (Dec 19) celebrations, week-long events<br>
+                    • <strong>Christmas Season</strong> - Simbang Gabi (dawn masses Dec 16-24), Noche Buena (Christmas Eve), caroling, parol displays<br>
+                    • <strong>New Year's Eve</strong> - Fireworks at Capitol Lagoon, media noche (midnight feast), street parties<br>
+                    • Peak travel period for overseas Filipinos coming home<br>
+                    • Cool weather (25-28°C)<br><br>
+
+                    <strong>WEEKLY EVENTS:</strong><br>
+                    • <strong>Weekends:</strong> Night market at Public Plaza, live bands at Lacson Street bars<br>
+                    • <strong>Sunday:</strong> Capitol Lagoon family day, food stalls<br>
+                    • <strong>First Friday:</strong> Art walk at various galleries (check local listings)
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">⛪</div>
+                    <div class="card-title">Religious & Spiritual Tourism</div>
+                </div>
+                <div class="card-content">
+                    <strong>Major Churches in Bacolod:</strong><br><br>
+                    
+                    • <strong>San Sebastian Cathedral</strong> - Seat of Diocese of Bacolod. Built 1882, twin bell towers, coral stone. Main masses: 6AM, 6PM daily; 6AM, 7:30AM, 9AM, 5PM, 6:30PM on Sundays. Confessions available. Beautiful interiors, stained glass. Rizal Street downtown.<br><br>
+                    
+                    • <strong>San Diego Pro-Cathedral (Silay)</strong> - Stunning Gothic-Renaissance architecture. Built 1920s. Most photographed church in Negros. Tall spire visible from distance. Regular masses. Cinco de Noviembre St, Silay.<br><br>
+                    
+                    • <strong>Redemptorist Church</strong> - Modern church, large capacity. Popular for weddings. Devotion to Our Mother of Perpetual Help (Wednesdays). Novena prayers. Mandalagan area.<br><br>
+                    
+                    • <strong>St. Joseph the Worker Chapel (Victorias)</strong> - "Angry Christ" - unique modernist church with powerful murals by Alfonso Ossorio depicting social justice themes. National cultural treasure. Free entrance. Worth the 45-min trip from Bacolod.<br><br>
+                    
+                    • <strong>Bacolod Tay Tung High School Chapel</strong> - Historic Chinese-Filipino Catholic church. Beautiful Chinese architectural elements. Rizal Street.<br><br>
+                    
+                    <strong>Religious Traditions:</strong><br>
+                    • <strong>Simbang Gabi</strong> - Nine dawn masses before Christmas (Dec 16-24). Attend all nine for traditional blessing. Churches serve traditional breakfast after mass.<br>
+                    • <strong>Visita Iglesia</strong> - Holy Thursday tradition visiting 7+ churches. Organized tours available.<br>
+                    • <strong>Flores de Mayo</strong> - May procession honoring Virgin Mary. Young girls in white dresses.<br>
+                    • <strong>Fiesta Celebrations</strong> - Every barangay has patron saint feast day with mass, procession, food.<br><br>
+                    
+                    <strong>Retreat Houses:</strong><br>
+                    • San Carlos Borromeo Retreat House<br>
+                    • Carmelite Monastery (has gift shop with religious items)<br>
+                    • Various convents offer spiritual direction<br><br>
+                    
+                    <strong>Etiquette:</strong> Dress modestly (cover shoulders/knees), silence phones, no photos during mass, remove hats, be respectful of devotees praying.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🌤️</div>
+                    <div class="card-title">Weather & Best Time to Visit</div>
+                </div>
+                <div class="card-content">
+                    <strong>Dry Season:</strong> November to May (best for travel)<br>
+                    <strong>Wet Season:</strong> June to October (occasional typhoons)<br>
+                    <strong>Temperature:</strong> 25-33°C year-round, humidity 60-80%<br>
+                    <strong>Peak Tourist Season:</strong> October (MassKara Festival) - book hotels months in advance!<br>
+                    <strong>Best Months:</strong> December to February (cooler, less rain, perfect beach weather)<br><br>
+                    <strong>What to Expect:</strong><br>
+                    • January-March: Coolest months, occasional cool breeze<br>
+                    • April-May: Hottest months (32-35°C), perfect for beach trips<br>
+                    • June-October: Rainy season, brief afternoon showers common<br>
+                    • November-December: Pleasant weather, holiday season atmosphere
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🎯</div>
+                    <div class="card-title">Sample Bacolod Itineraries</div>
+                </div>
+                <div class="card-content">
+                    <strong>3 Days / 2 Nights:</strong><br>
+                    <strong>Day 1:</strong> Arrive, check-in hotel → Lunch at Manokan Country (chicken inasal) → The Ruins at sunset → Dinner at Lacson Street → Calea desserts<br>
+                    <strong>Day 2:</strong> Breakfast at Pendy's → Silay heritage houses tour → Capitol Lagoon picnic → SM/Ayala shopping → Nightlife at Goldenfield<br>
+                    <strong>Day 3:</strong> Bob's breakfast → San Sebastian Cathedral → Pasalubong shopping at Public Plaza → Airport<br><br>
+
+                    <strong>5 Days / 4 Nights (with beach):</strong><br>
+                    <strong>Day 1-2:</strong> Same as above<br>
+                    <strong>Day 3:</strong> Day trip to Lakawon Island (leave 7AM, return 5PM)<br>
+                    <strong>Day 4:</strong> Mambukal Resort (hot springs, waterfalls, hiking)<br>
+                    <strong>Day 5:</strong> Leisure morning, last-minute shopping, departure<br><br>
+
+                    <strong>MassKara Festival (4D/3N):</strong><br>
+                    <strong>Day 1:</strong> Arrival, hotel check-in, MassKara Arena street party<br>
+                    <strong>Day 2:</strong> Street dancing competition viewing (morning), The Ruins visit (afternoon), Electric MassKara (night)<br>
+                    <strong>Day 3:</strong> Bacolod City tour, food trip, Lacson Street festivities<br>
+                    <strong>Day 4:</strong> Pasalubong shopping, departure
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">👨‍👩‍👧‍👦</div>
+                    <div class="card-title">Bacolod for Families</div>
+                </div>
+                <div class="card-content">
+                    <strong>Kid-Friendly Activities:</strong><br>
+                    • Capitol Lagoon - paddle boats, playground, wide spaces<br>
+                    • Mambukal Resort - swimming pools, nature trails, easy waterfalls<br>
+                    • SM/Ayala Mall - cinemas, play areas, food courts<br>
+                    • Campuestohan Highland - horseback riding, cool climate<br>
+                    • Negros Forests Ecological Foundation - wildlife education<br><br>
+
+                    <strong>Family-Friendly Restaurants:</strong><br>
+                    • Bob's Restaurant - Filipino comfort food, spacious<br>
+                    • Bacolod Chicken Inasal - unlimited rice, air-conditioned<br>
+                    • Mang Inasal - kid-friendly, affordable<br>
+                    • Calea - desserts kids love<br><br>
+
+                    <strong>Tips for Families:</strong> Bring stroller for mall tours. Hotels with pools: Goldenfield, Seda Capitol. Most restaurants have high chairs. Pharmacies (Mercury Drug, Watsons) everywhere for kid supplies.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">💑</div>
+                    <div class="card-title">Romantic Bacolod</div>
+                </div>
+                <div class="card-content">
+                    <strong>Couple Activities:</strong><br>
+                    • The Ruins at sunset - most romantic spot in Negros!<br>
+                    • Rooftop dining at The Suites at Calle Nueva<br>
+                    • Beach day at Punta Bulata Resort<br>
+                    • Couples massage at Goldenfield Spa<br>
+                    • Wine and dine at 21 Restaurant<br>
+                    • Evening walk at Capitol Lagoon<br><br>
+
+                    <strong>Romantic Restaurants:</strong><br>
+                    • 21 Restaurant - fine dining, steaks, wine selection<br>
+                    • The Suites Rooftop Bar - sunset views, cocktails<br>
+                    • Cafe Uma - cozy ambiance, healthy food<br>
+                    • Aboy's Restaurant - authentic local in romantic setting<br><br>
+
+                    <strong>Couple-Friendly Hotels:</strong> The Suites at Calle Nueva, Goldenfield, Balay Quince (boutique charm)
+                </div>
+            </div>
+
+            <div class="emergency-btn">
+                🚨 EMERGENCY: PNP 911 • Fire 160 • Ambulance 161
+            </div>
+        </div>
+
+        <!-- FOOD SECTION -->
+        <div id="food" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🍗</div>
+                    <div class="card-title">Chicken Inasal - Pride of Bacolod</div>
+                </div>
+                <div class="card-subtitle">Must-try marinated grilled chicken</div>
+                <div class="card-content">
+                    <strong>What Makes It Special:</strong> Chicken Inasal is Bacolod's signature dish - whole chicken marinated 24+ hours in a secret blend of calamansi (Philippine lime), black pepper, coconut vinegar, lemongrass, garlic, and annatto (for orange color). Grilled over hot charcoal while being basted with chicken oil and margarine using tanglad (lemongrass) brushes. The result: smoky, tangy, slightly sweet, incredibly juicy!<br><br>
+                    
+                    <strong>How It's Served:</strong> Typically comes in two cuts - Pecho (breast, meatier) or Paa (thigh/leg, more flavorful). Always served with unlimited rice, chicken oil (for rice dipping), soy sauce with calamansi, and sometimes atchara (pickled papaya). The traditional way: pour chicken oil on rice, add soy-calamansi mix, perfection!<br><br>
+                    
+                    <strong>History:</strong> Invented in 1970s-80s in Bacolod/Iloilo region. Originally street food sold by vendors at markets. Became so popular it spawned nationwide chains (Bacolod Chicken Inasal, Mang Inasal). But the BEST inasal is still in Bacolod at original spots!<br><br>
+                    
+                    <strong>Top Inasal Places:</strong>
+                    <ul>
+                        <li><strong>Aida's Chicken</strong> - The ORIGINAL. Operating since 1980s at Manokan Country. Many consider this THE best. Known for savory-sweet marinade, perfectly charred skin. Always packed. Paa: ₱120, Pecho: ₱140. Cash only. Open 10AM-10PM.</li>
+                        
+                        <li><strong>Manokan Country</strong> - Not one restaurant but a whole area of 10+ inasal stalls on Reclamation Area. Open-air dining under tents, authentic local atmosphere. Each stall has loyal following. Aida's is here, plus Bacolod Chicken House, Nena's Beth, others. Open until midnight. Most affordable. Try stall-hopping!</li>
+                        
+                        <li><strong>Bacolod Chicken Inasal</strong> - Founded by Johnny Que (who also started Mang Inasal before selling). Multiple air-conditioned branches citywide. Unlimited rice is emphasized here. Known for consistency. Good for families, tourists who want comfort. Paa: ₱95, Pecho: ₱115. SM, Lacson branches.</li>
+                        
+                        <li><strong>Nena's Beth</strong> - Traditional recipe passed through 3 generations. Famous for their fried chicken liver side dish. Smoky charcoal flavor, generous portions. At Manokan Country and standalone branches. ₱110-135.</li>
+                        
+                        <li><strong>Chicken House</strong> - Lacson Street institution. Popular with locals, especially late night (open 24/7!). Great pork barbecue too. Their garlic rice is addictive. ₱100-130. Has a following among younger crowd.</li>
+                        
+                        <li><strong>Aristocrat Restaurant</strong> - Upscale version of inasal in air-conditioned comfort. More expensive but refined presentation. Good if you want inasal without outdoor heat. SM City. ₱150-200.</li>
+                    </ul>
+                    
+                    <strong>What Else to Order:</strong><br>
+                    • Chicken liver (atay) - grilled, pairs perfectly<br>
+                    • Pork barbecue - another specialty<br>
+                    • Batchoy or soup - balance the richness<br>
+                    • Halo-halo or buko juice - for dessert/drink<br><br>
+                    
+                    <strong>Eating Like a Local:</strong><br>
+                    1. Order paa (leg) if you want maximum flavor<br>
+                    2. Ask for extra chicken oil and soy sauce<br>
+                    3. Mix rice thoroughly with chicken oil first<br>
+                    4. Add soy-calamansi mixture to taste<br>
+                    5. Use your hands (traditional) or fork/spoon<br>
+                    6. Take unlimited rice refills - it's expected!<br>
+                    7. Order extra liver if you like organ meat<br><br>
+                    
+                    <strong>Pro Tips:</strong><br>
+                    • Go to Manokan Country around 6-7PM for best atmosphere<br>
+                    • Weekend evenings are PACKED - arrive early or late<br>
+                    • Most places accept cash only - bring bills<br>
+                    • Don't be shy to ask for more chicken oil<br>
+                    • Wash hands at provided sinks before/after<br>
+                    • Park nearby and walk - traffic around Manokan<br>
+                    • Try different stalls to find your favorite!
+                </div>
+                <span class="badge">₱80-150</span>
+                <span class="badge">Must Try</span>
+                <span class="badge">Local Favorite</span>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🍲</div>
+                    <div class="card-title">KBL, Kansi & Ilonggo Soups Explained</div>
+                </div>
+                <div class="card-content">
+                    <strong>KBL (Kadyos-Baboy-Langka):</strong><br>
+                    The holy trinity of Ilonggo cooking! A hearty stew combining:<br>
+                    • <strong>Kadyos</strong> - Pigeon peas (gives purple-ish color)<br>
+                    • <strong>Baboy</strong> - Pork (usually ribs or belly)<br>
+                    • <strong>Langka</strong> - Unripe jackfruit (absorbs flavor)<br>
+                    Flavored with batwan (native souring fruit - unique to region!), lemongrass, sometimes shrimp paste. Result: slightly sour, savory, very Filipino comfort food. Usually served with rice or as soup starter.<br><br>
+                    <strong>Where:</strong> Sharyn's Cansi House (₱150), Aboy's Restaurant (₱180), Bob's (₱160), home-style restaurants. Hard to find elsewhere in Philippines - truly Ilonggo specialty!<br><br>
+                    
+                    <strong>Kansi:</strong><br>
+                    Often called "Ilonggo bulalo" - sour beef soup using beef shank (with bone marrow!), also flavored with batwan fruit instead of tamarind. Similar concept to sinigang but distinctly different taste. The batwan gives it unique tanginess you can't get from tamarind. Often has lemongrass, ginger, jackfruit.<br><br>
+                    <strong>Where:</strong> Sharyn's Cansi House (specialty, in the name! ₱200), Nena's Beth (₱180), Aboy's (₱190). Best paired with rice and eaten hot. The bone marrow is prized - scoop it out!<br><br>
+                    
+                    <strong>La Paz Batchoy:</strong><br>
+                    Actually from Iloilo City (neighbor province) but hugely popular in Bacolod. Noodle soup with:<br>
+                    • Fresh egg noodles<br>
+                    • Pork organs (liver, kidney, heart)<br>
+                    • Pork meat and bones<br>
+                    • Crushed chicharon (pork rinds) on top<br>
+                    • Sometimes raw egg mixed in<br>
+                    • Beef broth base<br>
+                    Rich, hearty, filling. Locals eat for breakfast or merienda.<br><br>
+                    <strong>Where:</strong> Ted's Batchoy (original from Iloilo, branch in Bacolod ₱85), Madge Café (₱70), Deco's (₱75). SM Food Court has several stalls.<br><br>
+                    
+                    <strong>Laswa:</strong><br>
+                    Simple vegetable soup with whatever's fresh: squash, okra, eggplant, string beans, malunggay leaves. Flavored with ginger, sometimes small shrimp or dried fish. Very healthy, light, comforting. Every household makes it differently.<br><br>
+                    
+                    <strong>Why These Soups Matter:</strong> In Ilonggo culture, soup (sabaw) is essential to every meal. "Walang sabaw, hindi kumpleto" (no soup, not complete). These soups represent provincial identity and home cooking traditions passed down generations. Many Bacolodnons abroad crave these most!
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🍰</div>
+                    <div class="card-title">Napoleones & Piaya</div>
+                </div>
+                <div class="card-subtitle">Famous Bacolod pasalubong</div>
+                <div class="card-content">
+                    <ul>
+                        <li><strong>Napoleones</strong> - Multi-layered puff pastry with rich custard cream filling. Crispy, flaky, and sweet. Invented in Bacolod! Best from: Roli's, Bongbong's, Pendy's.</li>
+                        <li><strong>Piaya</strong> - Thin, unleavened flatbread filled with muscovado sugar. Variants include ube, mango, and chocolate. Best from: Bongbong's, El Ideal, Virgie's, Quan Delicacies.</li>
+                        <li><strong>Butterscotch</strong> - Another Bacolod original! Creamy butterscotch candies at Bongbong's and Pendy's.</li>
+                        <li><strong>Barquillos</strong> - Rolled wafer cookies, perfect with coffee.</li>
+                    </ul>
+                    <strong>Where to buy:</strong> All available at SM City, Ayala Capitol Central, and specialty shops on Lacson Street.
+                </div>
+                <span class="badge">Pasalubong</span>
+                <span class="badge">₱50-250/box</span>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🥖</div>
+                    <div class="card-title">Complete Bacolod Pasalubong Guide</div>
+                </div>
+                <div class="card-content">
+                    <strong>THE CLASSICS - Must-Buy Items:</strong><br><br>
+                    
+                    <strong>1. NAPOLEONES (₱150-350/box)</strong><br>
+                    The crown jewel of Bacolod pastries! Multi-layered puff pastry (8-15 layers) with creamy custard filling. Invented in Bacolod in early 1900s by European bakers. The secret is the ratio of flaky pastry to smooth custard.<br>
+                    <strong>Best Brands:</strong><br>
+                    • <strong>Roli's</strong> - Most expensive but crispiest layers. ₱280-350/box of 8. Known as the "original". Available at their shop and major malls.<br>
+                    • <strong>Bongbong's</strong> - Most popular, widely available. Good balance of quality and price. ₱180-250/box. Everywhere.<br>
+                    • <strong>Pendy's</strong> - Traditional recipe, slightly sweeter. ₱150-220/box. Multiple branches.<br>
+                    • <strong>Felicia's</strong> - Old-school bakery version. ₱120-180/box. More affordable.<br>
+                    <strong>Storage:</strong> Best consumed within 3-5 days. Keep in airtight container. Can be lightly toasted to refresh crispness.<br><br>
+                    
+                    <strong>2. PIAYA (₱80-200/pack)</strong><br>
+                    Flat, unleavened oval flatbread filled with muscovado (unrefined sugar). Origin from Negros sugar plantations - workers made these with leftover sugar. Chewy yet flaky texture.<br>
+                    <strong>Traditional Muscovado:</strong> Classic filling, caramelized sweet taste<br>
+                    <strong>Modern Flavors:</strong> Ube (purple yam), mango, chocolate, cheese, pandan<br>
+                    <strong>Best Brands:</strong><br>
+                    • <strong>Bongbong's</strong> - Most commercialized, consistent quality. ₱100-150/pack<br>
+                    • <strong>El Ideal</strong> - Oldest bakery (1920s), most traditional. Thin, crispy. ₱80-120/pack<br>
+                    • <strong>Virgie's Kitchen</strong> - Specialty flavors, thicker piaya. ₱120-180/pack<br>
+                    • <strong>Quan Delicacies</strong> - Premium versions, creative flavors. ₱150-200/pack<br>
+                    • <strong>Merzci</strong> - Budget-friendly, good quality. ₱70-100/pack<br>
+                    <strong>Pro Tip:</strong> Traditional muscovado is best, but ube is most popular with younger crowd. Buy multiple flavors to try!<br><br>
+                    
+                    <strong>3. BUTTERSCOTCH (₱60-120/pack)</strong><br>
+                    Creamy, melt-in-mouth butterscotch candy. Bacolod specialty. Not overly sweet, smooth texture. Addictive! Available at Bongbong's and Pendy's. Buy multiple packs - they disappear fast!<br><br>
+                    
+                    <strong>4. BARQUILLOS (₱80-150/container)</strong><br>
+                    Thin, crispy rolled wafer cookies. Light and crunchy. Perfect with coffee or ice cream. Available at most pasalubong shops. Storage: Keep in airtight container to maintain crispness.<br><br>
+                    
+                    <strong>OTHER POPULAR ITEMS:</strong><br><br>
+                    
+                    • <strong>Muscovado Sugar (₱50-100/kg)</strong> - Organic, unrefined brown sugar from Negros. Rich molasses flavor. Available at supermarkets and specialty shops. Much better than regular brown sugar. Great for baking, coffee.<br><br>
+                    
+                    • <strong>Piyaya Chips (₱60-100/pack)</strong> - Crispy piaya-inspired chips. Modern snack. Kids love these.<br><br>
+                    
+                    • <strong>Dried Mangoes (₱150-250/pack)</strong> - Premium Negros mangoes, dried sweet. Different from Cebu dried mangoes - slightly chewier.<br><br>
+                    
+                    • <strong>Chicharon (₱80-150/pack)</strong> - Deep-fried pork skin/rinds. Extra crunchy Bacolod style. Some with vinegar dip included.<br><br>
+                    
+                    • <strong>Guapple (₱100-150)</strong> - Guava-apple preserve. Sweet spread. Local favorite.<br><br>
+                    
+                    • <strong>Biscocho (₱40-80/pack)</strong> - Twice-baked bread, crispy and buttery. Perfect for breakfast or merienda.<br><br>
+                    
+                    • <strong>Pinasugbo (₱80-120/pack)</strong> - Caramelized banana chips. Sweet and crunchy.<br><br>
+                    
+                    • <strong>Barquillos with Polvoron filling (₱100-150)</strong> - Upgraded version with sweet milk powder filling.<br><br>
+                    
+                    • <strong>MassKara Masks (₱200-5,000)</strong> - Decorative souvenirs, various sizes. Small keychains (₱50) to full-size masks. Available year-round at Public Plaza, malls.<br><br>
+                    
+                    • <strong>T-Shirts/Apparel (₱150-400)</strong> - "Bacolod City of Smiles" shirts, MassKara designs. SM Department Store, souvenir shops.<br><br>
+                    
+                    • <strong>Local Coffee (₱120-250/pack)</strong> - Negros highland-grown coffee beans. Available at specialty shops.<br><br>
+                    
+                    • <strong>Honey (₱150-300/bottle)</strong> - Locally harvested, organic. Available at markets and organic shops.<br><br>
+                    
+                    <strong>WHERE TO BUY - COMPLETE LIST:</strong><br><br>
+                    
+                    <strong>Specialty Pasalubong Shops:</strong><br>
+                    • <strong>Bongbong's</strong> - Most famous! Branches at SM, Ayala, Lacson Street, Public Plaza. Complete selection. Can ship nationwide. Accept credit cards.<br>
+                    • <strong>Merzci Pasalubong</strong> - SM, Ayala, Lacson. More affordable alternative, good quality.<br>
+                    • <strong>Pendy's</strong> - Multiple branches. Known for Napoleones and fresh baked goods.<br>
+                    • <strong>Virgie's Kitchen</strong> - Specialty piaya flavors. SM, Ayala.<br>
+                    • <strong>Roli's</strong> - Premium Napoleones. Own shop plus mall counters.<br>
+                    • <strong>Quan Delicacies</strong> - Creative piaya flavors. Lacson area.<br>
+                    • <strong>El Ideal Bakery</strong> - Traditional, oldest. Rizal Street downtown.<br><br>
+                    
+                    <strong>Shopping Malls (Best for One-Stop):</strong><br>
+                    • <strong>SM City Bacolod</strong> - Lower ground floor has multiple pasalubong counters. Most brands available. Compare prices. Open 10AM-9PM.<br>
+                    • <strong>Ayala Capitol Central</strong> - The Negros Showroom (dedicated local products section). Higher-end items. Open 10AM-9PM.<br>
+                    • <strong>Robinsons Place</strong> - Good selection, less crowded than SM.<br><br>
+                    
+                    <strong>Public Plaza Area:</strong><br>
+                    Small pasalubong shops, local vendors. Can bargain slightly. More authentic shopping experience. Cash only. Open 8AM-8PM.<br><br>
+                    
+                    <strong>Airport:</strong><br>
+                    Bacolod-Silay Airport has pasalubong shops but 20-40% MORE EXPENSIVE. Only buy here if you forgot or ran out of time. Limited selection.<br><br>
+                    
+                    <strong>SMART SHOPPING TIPS:</strong><br><br>
+                    • <strong>Buy at Supermarkets for Best Prices:</strong> SM Hypermarket, Ayala Supermarket, Gaisano - same brands, 15-25% cheaper than specialty shops. More basic packaging.<br><br>
+                    
+                    • <strong>Best Time to Buy:</strong> Not immediately when you arrive - wait until last 1-2 days so items are fresh for bringing home.<br><br>
+                    
+                    • <strong>Freshness Check:</strong> Ask production/expiration dates. Napoleones best within 5 days. Piaya lasts 2-3 weeks sealed.<br><br>
+                    
+                    • <strong>Bulk Discounts:</strong> Buying 5+ boxes often gets 5-10% discount. Ask!<br><br>
+                    
+                    • <strong>Shipping:</strong> Bongbong's and major shops can ship nationwide via LBC. Good if buying lots. ₱150-500 shipping depending on weight.<br><br>
+                    
+                    • <strong>Packaging:</strong> Request gift boxes or ask them to pack securely for travel. Most shops provide free gift wrapping.<br><br>
+                    
+                    • <strong>Sampling:</strong> Many shops offer free samples. Taste before buying!<br><br>
+                    
+                    • <strong>Mix and Match:</strong> Don't stick to one brand. Buy Napoleones from one shop, Piaya from another based on which is best.<br><br>
+                    
+                    • <strong>Credit Cards:</strong> Major shops accept cards, but small vendors/markets are cash only.<br><br>
+                    
+                    <strong>PACKING TIPS FOR FLYING HOME:</strong><br>
+                    • Napoleones and fragile items: CARRY-ON in rigid container<br>
+                    • Piaya, butterscotch: Can go in checked luggage<br>
+                    • Muscovado sugar: Double-bag, checked luggage<br>
+                    • Total weight: Watch baggage allowance! Pasalubong is HEAVY<br>
+                    • Wrap items in clothes for cushioning<br><br>
+                    
+                    <strong>BUDGET GUIDE:</strong><br>
+                    • Light pasalubong (1-2 people): ₱500-1,000<br>
+                    • Moderate (family/friends): ₱2,000-3,000<br>
+                    • Heavy (office/extended family): ₱5,000-10,000<br>
+                    • Expect to spend 10-20% of your trip budget on pasalubong - it's part of Filipino travel culture!
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🍜</div>
+                    <div class="card-title">Traditional Ilonggo Dishes</div>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li><strong>KBL (Kadyos-Baboy-Langka)</strong> - Hearty soup with pigeon peas, pork, and unripe jackfruit. Slightly sour, very comforting. Try at: Sharyn's, Bob's Restaurant.</li>
+                        <li><strong>Kansi</strong> - Sour beef soup flavored with batwan (native fruit). Similar to sinigang but distinctly Ilonggo. Best at: Aboy's Restaurant, Nena's Beth.</li>
+                        <li><strong>La Paz Batchoy</strong> - Not originally from Bacolod but popular here. Noodle soup with pork organs, crushed chicharon. Try at: Ted's, Madge Café.</li>
+                        <li><strong>Laswa</strong> - Vegetable soup with ginger, very healthy and light.</li>
+                        <li><strong>Puto</strong> - Steamed rice cakes, perfect with dinuguan. Puto Lanson is famous!</li>
+                    </ul>
+                </div>
+                <span class="badge">Traditional</span>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">☕</div>
+                    <div class="card-title">Cafés & Desserts</div>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li><strong>Calea Pastries & Coffee</strong> - Famous for their multi-layered cakes. Must-try: The Original Calea Cake (12 layers!), Chocolate Mousse Cake, Blueberry Cheesecake. Multiple branches including Lacson Street flagship. Open 10AM-11PM. ₱150-250 per slice.</li>
+                        <li><strong>Felicia's Pastry</strong> - Another iconic bakery since 1950s. Try their sans rival (meringue and buttercream), brazo de mercedes, and ensaymada. More affordable than Calea. ₱80-150 per item.</li>
+                        <li><strong>Bob's Restaurant</strong> - Local institution since 1978. Famous for their unique pizza (sweet sauce), seafood, and barbecue. Try: Bob's Special Pizza, Grilled Squid, Sizzling Bulalo. Multiple locations. ₱200-400 per person.</li>
+                        <li><strong>21 Restaurant</strong> - Upscale fine dining. Excellent steaks (imported USDA beef), fresh seafood, pasta. Wine selection available. Dress smart casual. Lacson Street. ₱600-1,200 per person.</li>
+                        <li><strong>Pendy's</strong> - Breakfast and merienda champion! Must-try: Longganisa, Beef Tapa, Hot Cakes, Ensaymada. Very affordable. Opens 6AM. ₱100-200 per person.</li>
+                        <li><strong>Café Uma</strong> - Trendy café with Instagram-worthy interiors. Excellent coffee, smoothie bowls, healthy options. Try: Açai Bowl, Avocado Toast, Spanish Latte. ₱150-300 per person.</li>
+                        <li><strong>Kaffeinate Coffee</strong> - Local coffee chain, great brews and pastries. ₱80-150.</li>
+                        <li><strong>Orange Brutus</strong> - Fresh orange juice institution! Try their signature Orange Brutus drink. Capitol Shopping area. ₱50-80.</li>
+                    </ul>
+                </div>
+                <span class="badge">Desserts</span>
+                <span class="badge">Coffee</span>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🌮</div>
+                    <div class="card-title">Street Food & Snacks</div>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li><strong>Isaw & Betamax</strong> - Grilled chicken/pork intestines and blood cakes. Best at Manokan Country after 6PM. Dip in spicy vinegar. ₱5-10 per stick.</li>
+                        <li><strong>Siomai sa Tisa</strong> - Giant steamed dumplings (4x normal size!) near public market. Local favorite since 1970s. Try with their special chili sauce. ₱20-30 per piece.</li>
+                        <li><strong>Halo-Halo</strong> - Shaved ice dessert with beans, fruits, ube, leche flan. Try at Pendy's (₱80) or Calea (premium version ₱120).</li>
+                        <li><strong>Fresh Lumpia</strong> - Vegetables wrapped in crepe, sweet peanut sauce. Available at market stalls and food courts. ₱30-40.</li>
+                        <li><strong>Balut & Penoy</strong> - Fertilized duck eggs. Available at evening street vendors around Capitol, Public Plaza. ₱15-20 per egg.</li>
+                        <li><strong>Empanada</strong> - Fried pastries with meat/vegetable filling. Food stalls and bakeries. ₱15-25.</li>
+                        <li><strong>Turon</strong> - Fried banana spring roll with jackfruit, caramelized sugar. ₱10-15.</li>
+                        <li><strong>Fish Balls & Squid Balls</strong> - Deep-fried balls on sticks. Street carts everywhere. ₱1-2 per piece.</li>
+                        <li><strong>Tempura</strong> - Battered and fried fish/squid. With sweet or spicy sauce. ₱5-10 per stick.</li>
+                    </ul>
+                    <strong>Best Street Food Areas:</strong> Manokan Country (evening), Public Plaza area, SM food court, Robinson's food stalls
+                </div>
+                <span class="badge">Budget Eats</span>
+                <span class="badge">₱5-50</span>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🍺</div>
+                    <div class="card-title">Seafood & Local Specialties</div>
+                </div>
+                <div class="card-content">
+                    <strong>Seafood Restaurants:</strong><br>
+                    • <strong>Chicken House</strong> - Not just chicken! Their seafood is excellent. Try: Grilled Tuna Belly, Sinigang na Hipon, Baked Scallops. Lacson Street. ₱200-400.<br>
+                    • <strong>Sharyn's Cansi House</strong> - Specializes in Kansi (sour beef soup) and Batchoy. Authentic Ilonggo dining. ₱150-300.<br>
+                    • <strong>Aboy's Restaurant</strong> - Famous for native Ilonggo dishes. Must-try: KBL, Kansi, Grilled Seafood. ₱200-350.<br>
+                    • <strong>Bob's Restaurant</strong> - Their Grilled Squid and Baked Tahong (mussels) are legendary. ₱250-400.<br><br>
+
+                    <strong>Other Must-Try Dishes:</strong><br>
+                    • <strong>Pata Tim</strong> - Braised pork leg, sweet soy sauce. At Chinese restaurants.<br>
+                    • <strong>Chorizo de Bacolod</strong> - Local sausage, slightly sweet. Available at supermarkets and markets.<br>
+                    • <strong>Pork Barbecue</strong> - Sweet marinade, grilled over charcoal. Everywhere!<br>
+                    • <strong>Lechon Manok</strong> - Rotisserie chicken. Andok's and Baliwag are popular chains.<br>
+                    • <strong>Dinuguan</strong> - Pork blood stew. Pair with puto (rice cakes). An acquired taste!
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🛒</div>
+                    <div class="card-title">Where to Buy Pasalubong (Gifts)</div>
+                </div>
+                <div class="card-content">
+                    <strong>Top Pasalubong Shops:</strong><br>
+                    • <strong>Bongbong's</strong> - Most famous! Piaya, Napoleones, Butterscotch. Branches at SM, Ayala, Lacson Street. Boxes from ₱100-400.<br>
+                    • <strong>Merzci</strong> - Affordable alternative to Bongbong's. Good quality. ₱80-300 per box.<br>
+                    • <strong>Virgie's Kitchen</strong> - Traditional recipes, Piaya variations. ₱90-250.<br>
+                    • <strong>Roli's</strong> - Premium Napoleones, known for extra crispy layers. ₱150-350.<br>
+                    • <strong>Pendy's</strong> - Napoleones, pastries, their famous ensaymada. ₱100-280.<br>
+                    • <strong>El Ideal Bakery</strong> - Oldest bakery (1920s), authentic Piaya. ₱80-200.<br>
+                    • <strong>Quan Delicacies</strong> - Specialty Piaya flavors (ube, mango, chocolate). ₱120-300.<br><br>
+
+                    <strong>Other Great Gifts:</strong><br>
+                    • Muscovado Sugar - Organic, unrefined. ₱50-100 per pack<br>
+                    • Barquillos - Rolled wafer cookies. ₱60-120<br>
+                    • Dried Mangoes - Sweet Negros mangoes. ₱150-250<br>
+                    • Chicharon - Pork rinds, very crunchy. ₱80-150<br>
+                    • MassKara Masks - Decorative masks. ₱200-1,000+<br>
+                    • Local Honey - From Negros farms. ₱150-300<br><br>
+
+                    <strong>Pro Tip:</strong> Buy at supermarkets (SM, Ayala) for lower prices on same brands. Specialty shops have better packaging for gifts. Airport also has pasalubong shops but 20-30% more expensive!
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>💡 Tip:</strong> Head to Manokan Country at 6PM onwards for the most authentic inasal experience. Best eaten with unlimited rice and paired with their special soy sauce with calamansi! Don't forget to baste your rice with chicken oil for extra flavor!
+            </div>
+
+            <div class="info-box">
+                <strong>🍽️ Food Tour Tip:</strong> Start your day early with Pendy's breakfast (6AM), mid-morning snack at Orange Brutus, lunch at Manokan Country (11AM), afternoon dessert at Calea (3PM), and dinner at Bob's or Aboy's (7PM). This is the authentic Bacolod food experience!
+            </div>
+        </div>
+
+        <!-- PLACES SECTION -->
+        <div id="places" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🏛️</div>
+                    <div class="card-title">The Ruins</div>
+                </div>
+                <div class="card-subtitle">Talisay City - "Taj Mahal of Negros"</div>
+                <div class="card-content">
+                    Beautiful ancestral mansion built in early 1900s by Don Mariano Ledesma Lacson in memory of his Portuguese wife Maria Braga. Burned during WWII to prevent Japanese forces from using it as headquarters. The skeletal remains stand as a testament to great love and architecture. Stunning at sunset with golden hour lighting!<br><br>
+                    <strong>Hours:</strong> 8AM-8PM daily<br>
+                    <strong>Entrance Fee:</strong> ₱100 (adults), ₱50 (students/seniors)<br>
+                    <strong>Getting There:</strong> 15-20 mins from downtown via car/taxi (₱200-300), or take Ceres bus to Talisay<br>
+                    <strong>Best Time:</strong> Late afternoon for sunset photos<br>
+                    <strong>Nearby:</strong> Campuestohan Highland Resort (15 mins), Pope John Paul II Tower
+                </div>
+                <span class="badge">Instagram Spot</span>
+                <span class="badge">Historical</span>
+                <span class="badge">Romantic</span>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">⛪</div>
+                    <div class="card-title">San Sebastian Cathedral</div>
+                </div>
+                <div class="card-subtitle">City Center - Rizal Street</div>
+                <div class="card-content">
+                    Historic cathedral built in 1882, featuring beautiful coral stone architecture and twin bell towers. Seat of the Diocese of Bacolod. Perfect for prayer, reflection, and appreciating colonial religious architecture. Weekday masses at 6AM and 6PM, multiple Sunday masses.<br><br>
+                    <strong>Nearby:</strong> Public Plaza (5 min walk), Bacolod City Government Center, pasalubong shops
+                </div>
+                <span class="badge">Free Entry</span>
+                <span class="badge">Historical</span>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🌳</div>
+                    <div class="card-title">Capitol Park and Lagoon</div>
+                </div>
+                <div class="card-subtitle">Gatuslao Street</div>
+                <div class="card-content">
+                    Large 25-hectare park perfect for jogging, picnics, family outings, and exercise. Features a scenic lagoon with paddle boats, landscaped gardens, and wide open spaces. Home to the MassKara Festival grounds and major events.<br><br>
+                    <strong>Activities:</strong> Jogging track, playgrounds, boat rides (₱50), photography, people watching<br>
+                    <strong>Best Time:</strong> Early morning (5-7AM) for exercise, late afternoon for picnics<br>
+                    <strong>Events:</strong> MassKara Festival street dancing, concerts, fun runs
+                </div>
+                <span class="badge">Free</span>
+                <span class="badge">Family Friendly</span>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🏰</div>
+                    <div class="card-title">Silay Heritage Houses</div>
+                </div>
+                <div class="card-subtitle">Silay City - 30 mins north</div>
+                <div class="card-content">
+                    Known as the "Paris of Negros", Silay has over 30 preserved ancestral houses from the Spanish colonial era. Take a heritage walking tour!<br><br>
+                    <strong>Must-See Houses:</strong>
+                    <ul>
+                        <li><strong>Balay Negrense</strong> - Museum showcasing lifestyle of sugar baron family. ₱60 entrance.</li>
+                        <li><strong>Bernardino Jalandoni Museum</strong> - Art gallery in ancestral home. ₱50 entrance.</li>
+                        <li><strong>Hofileña Ancestral House</strong> - Private collection of antiques. By appointment.</li>
+                        <li><strong>San Diego Pro Cathedral</strong> - Gothic-Renaissance church built 1925.</li>
+                    </ul>
+                    <strong>Getting There:</strong> Ceres bus from Bacolod North Terminal (₱30-40)
+                </div>
+                <span class="badge">Historical</span>
+                <span class="badge">Cultural</span>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🛍️</div>
+                    <div class="card-title">Shopping & Malls</div>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li><strong>SM City Bacolod</strong> - Largest mall in Negros Occidental. Complete shopping, dining, cinema. Open 10AM-9PM.</li>
+                        <li><strong>Ayala Capitol Central</strong> - Modern lifestyle hub with premium shops, restaurants, and The Negros Showroom (local products). Outdoor dining area.</li>
+                        <li><strong>Robinsons Place Bacolod</strong> - Downtown location, convenient shopping. Connected to CityWalk.</li>
+                        <li><strong>CityMall Mandalagan</strong> - Community mall with essentials and dining.</li>
+                        <li><strong>Public Plaza</strong> - Traditional market area with pasalubong shops, local products, and street food.</li>
+                    </ul>
+                    <strong>Best for Pasalubong:</strong> Bongbong's, Pendy's, Merzci, Virgie's - all have branches in major malls
+                </div>
+                <span class="badge">Shopping</span>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🏬</div>
+                    <div class="card-title">Complete Shopping Guide</div>
+                </div>
+                <div class="card-content">
+                    <strong>MAJOR SHOPPING MALLS:</strong><br><br>
+                    
+                    <strong>1. SM CITY BACOLOD</strong> - The Biggest<br>
+                    <strong>Location:</strong> Reclamation Area, near Manokan Country<br>
+                    <strong>Size:</strong> 4-story mega mall, largest in Western Visayas<br>
+                    <strong>Hours:</strong> 10AM-9PM daily (extended to 10PM on weekends)<br>
+                    <strong>Parking:</strong> Multi-level parking, ₱40 first 3 hours<br>
+                    <strong>Anchor Stores:</strong> SM Department Store, SM Supermarket, SM Appliance, Ace Hardware, Watsons, Daiso<br>
+                    <strong>Fashion:</strong> Uniqlo, Penshoppe, Bench, H&M, local brands, ukay-ukay (thrift)<br>
+                    <strong>Food Court:</strong> 4th floor, 30+ stalls, ₱80-150 per meal. Filipino, Chinese, Japanese, Korean options.<br>
+                    <strong>Restaurants:</strong> Jollibee, McDonald's, KFC, Chowking, Mang Inasal, Shakey's, Army Navy, plus sit-down restaurants<br>
+                    <strong>Cinema:</strong> SM Cinema (8 screens), IMAX available, ₱200-400 tickets<br>
+                    <strong>Entertainment:</strong> Timezone arcade, bowling alley, kid's play area<br>
+                    <strong>Banking:</strong> BDO, BPI, Security Bank ATMs<br>
+                    <strong>Pasalubong:</strong> Multiple counters lower ground - Bongbong's, Merzci, Virgie's, Pendy's<br>
+                    <strong>Supermarket:</strong> Huge SM Hypermarket, everything you need, open until 10PM<br>
+                    <strong>Best For:</strong> One-stop shopping, families, rainy day activity, aircon relief<br>
+                    <strong>Pro Tips:</strong> Weekday mornings least crowded. Park near entrance you plan to use. Bring sweater (very cold aircon!). SM Advantage Card gives points.<br><br>
+                    
+                    <strong>2. AYALA CAPITOL CENTRAL</strong> - Most Modern<br>
+                    <strong>Location:</strong> Capitol Shopping Area, near Capitol Lagoon<br>
+                    <strong>Vibe:</strong> Upscale, modern, lifestyle-oriented<br>
+                    <strong>Hours:</strong> 10AM-9PM daily<br>
+                    <strong>Layout:</strong> Open-air sections, indoor mall, outdoor dining areas<br>
+                    <strong>Fashion:</strong> More premium brands, boutiques, local designers<br>
+                    <strong>The Negros Showroom:</strong> MUST-VISIT! Dedicated section for local Negros products - premium pasalubong, crafts, organic items. Higher quality, beautiful packaging.<br>
+                    <strong>Restaurants:</strong> Better dining options - Calea flagship, upscale restaurants, international cuisine, coffee shops<br>
+                    <strong>Supermarket:</strong> The Marketplace (Rustan's group), premium groceries<br>
+                    <strong>Cinema:</strong> 6 screens, latest movies<br>
+                    <strong>Hotel:</strong> Connected to Seda Capitol Central Hotel<br>
+                    <strong>Best For:</strong> Upscale shopping, date nights, outdoor dining experience, premium pasalubong<br>
+                    <strong>Pro Tips:</strong> Less crowded than SM. Better for leisurely shopping. More expensive overall. Great sunset views at outdoor dining.<br><br>
+                    
+                    <strong>3. ROBINSONS PLACE BACOLOD</strong> - Downtown Convenience<br>
+                    <strong>Location:</strong> Lacson Street, city center<br>
+                    <strong>Hours:</strong> 10AM-9PM<br>
+                    <strong>Size:</strong> Medium-sized, 3 floors<br>
+                    <strong>Connected To:</strong> CityWalk (outdoor retail/dining strip)<br>
+                    <strong>Stores:</strong> Robinsons Department Store, Handyman (hardware), Daiso, Toys R Us, National Bookstore<br>
+                    <strong>Food Court:</strong> 3rd floor, good options, less crowded than SM<br>
+                    <strong>Cinema:</strong> Robinsons Movieworld, 4 screens<br>
+                    <strong>Supermarket:</strong> Robinsons Supermarket, good selection<br>
+                    <strong>Banking:</strong> BDO, Metrobank ATMs<br>
+                    <strong>Best For:</strong> Convenient downtown location, less overwhelming than SM, quick shopping<br>
+                    <strong>CityWalk:</strong> Outdoor strip beside mall - restaurants, cafes, banks, services. Nice evening atmosphere.<br><br>
+                    
+                    <strong>4. CITYMALL MANDALAGAN</strong> - Neighborhood Mall<br>
+                    <strong>Location:</strong> Mandalagan area (north)<br>
+                    <strong>Size:</strong> Smaller community mall<br>
+                    <strong>Best For:</strong> Quick essentials, less crowded, local neighborhood shopping<br>
+                    <strong>Stores:</strong> SaveMore supermarket, basic retail, services<br><br>
+                    
+                    <strong>TRADITIONAL MARKETS & SHOPPING AREAS:</strong><br><br>
+                    
+                    <strong>PUBLIC PLAZA / LIBERTAD PUBLIC MARKET</strong><br>
+                    <strong>Location:</strong> Downtown, near City Hall<br>
+                    <strong>Hours:</strong> 6AM-7PM, busiest in morning<br>
+                    <strong>What to Find:</strong><br>
+                    • Fresh produce, vegetables, fruits - cheapest prices<br>
+                    • Meat and seafood vendors<br>
+                    • Pasalubong shops surrounding plaza<br>
+                    • Street food stalls<br>
+                    • Local handicrafts<br>
+                    • Flowers, plants<br>
+                    • Cheap clothes, household items<br>
+                    <strong>Experience:</strong> Authentic local market, bustling, can bargain<br>
+                    <strong>Tips:</strong> Go early for freshest items. Bring cash. Watch belongings. Bargaining expected. Can be hot and crowded.<br>
+                    <strong>Best For:</strong> Local experience, cheapest groceries, fresh produce, cultural immersion<br><br>
+                    
+                    <strong>BACOLOD CITY GOVERNMENT CENTER / CAPITOL SHOPPING</strong><br>
+                    Smaller shops, pasalubong stores, government offices area. Near Capitol Lagoon.<br><br>
+                    
+                    <strong>LACSON STREET SHOPS</strong><br>
+                    Main commercial street with various shops, restaurants, banks, services along the strip. Good for window shopping while walking.<br><br>
+                    
+                    <strong>SPECIALTY SHOPPING:</strong><br><br>
+                    
+                    <strong>For Books:</strong><br>
+                    • National Bookstore (SM, Robinsons)<br>
+                    • Fully Booked (Ayala) - premium bookstore, stationery<br><br>
+                    
+                    <strong>For Electronics:</strong><br>
+                    • SM Appliance Center<br>
+                    • Abenson (Lacson Street)<br>
+                    • Octagon Computer Superstore<br>
+                    • iStore (Apple products) at Ayala<br><br>
+                    
+                    <strong>For Sporting Goods:</strong><br>
+                    • Toby's Sports (SM, Ayala)<br>
+                    • Olympic Village Sports<br><br>
+                    
+                    <strong>For Crafts/Art Supplies:</strong><br>
+                    • National Bookstore (SM, Robinsons)<br>
+                    • Crafts stores in malls<br><br>
+                    
+                    <strong>For Fashion/Trendy Clothes:</strong><br>
+                    • Uniqlo (SM)<br>
+                    • H&M (SM)<br>
+                    • Local boutiques at Ayala<br>
+                    • Ukay-ukay (thrift stores) - scattered throughout city, cheap branded items<br><br>
+                    
+                    <strong>For Organic/Health Products:</strong><br>
+                    • Healthy Options (Ayala)<br>
+                    • Negros Showroom (Ayala)<br>
+                    • Local organic markets (check schedules)<br><br>
+                    
+                    <strong>SHOPPING TIPS:</strong><br><br>
+                    • <strong>Best Shopping Days:</strong> Weekday mornings (10AM-12PM) least crowded. Avoid Saturday/Sunday afternoons.<br>
+                    • <strong>Sales Seasons:</strong> January (post-Christmas), March (summer sale), June (mid-year), October (MassKara promos), November-December (holiday sales)<br>
+                    • <strong>Payment:</strong> Major stores accept cards. Markets and small shops cash only. ATMs everywhere.<br>
+                    • <strong>Bargaining:</strong> Expected at markets, NOT at malls/department stores<br>
+                    • <strong>Tax Refund:</strong> Available for tourists spending ₱3,000+ per transaction at participating stores (mainly mall department stores)<br>
+                    • <strong>Bags:</strong> Some stores charge ₱2-5 for plastic bags (environmental fee). Bring reusable bag.<br>
+                    • <strong>Gift Wrapping:</strong> Free at most department stores during holidays<br>
+                    • <strong>Returns:</strong> Keep receipts! Mall stores allow 7-day returns with receipt. Markets usually no returns.<br><br>
+                    
+                    <strong>WHAT LOCALS BUY AS PASALUBONG:</strong><br>
+                    Already covered in detail in previous Pasalubong card - but remember: Shop at supermarkets inside malls for same brands at 15-25% cheaper than specialty counters!
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🌊</div>
+                    <div class="card-title">Beach & Nature Escapes</div>
+                </div>
+                <div class="card-content">
+                    <strong>LAKAWON ISLAND - Top Beach Destination</strong><br>
+                    White sand paradise 1.5 hours north of Bacolod. Home to TawHai (largest floating bar in Asia!). Crystal clear turquoise water, powdery white sand, relatively uncrowded.<br><br>
+                    <strong>How to Get There:</strong><br>
+                    • Drive/taxi to Cadiz City port (1.5 hrs, ₱1,500 car/taxi)<br>
+                    • Ceres bus to Cadiz (₱80-100, 2 hours)<br>
+                    • Boat to island (15 mins, ₱150 roundtrip)<br>
+                    <strong>Day Tour Package:</strong> ₱500-800 includes boat, entrance, cottage<br>
+                    <strong>TawHai Floating Bar:</strong> ₱350 entrance (consumable), Instagram-famous!<br>
+                    <strong>Stay Overnight:</strong> Beach cottages ₱2,500-5,000<br>
+                    <strong>What to Bring:</strong> Sunscreen, swimwear, underwater camera, snacks (food options limited on island)<br>
+                    <strong>Best Time:</strong> Dry season (Nov-May), calm seas<br>
+                    <strong>Activities:</strong> Swimming, sunbathing, snorkeling, kayaking, drinking at TawHai, volleyball<br><br>
+                    
+                    <strong>MAMBUKAL RESORT - Mountain Escape</strong><br>
+                    Mountain resort at foot of Mt. Kanlaon (active volcano). Seven waterfalls, hot sulfur springs, cool climate (22-26°C), eco-tourism activities.<br><br>
+                    <strong>Location:</strong> Murcia, 45 mins from Bacolod<br>
+                    <strong>Entrance:</strong> ₱50 per person<br>
+                    <strong>Getting There:</strong> Jeepney from North Terminal (₱30), or private van (₱1,500 roundtrip for group)<br>
+                    <strong>Seven Waterfalls Trek:</strong> 2-3 hour hike through forest. Waterfalls numbered 1-7, most visit 1-3 (easiest). #7 is tallest but requires guide.<br>
+                    <strong>Hot Springs:</strong> Three sulfur pools (₱30), therapeutic and relaxing<br>
+                    <strong>Activities:</strong><br>
+                    • Boating (₱50)<br>
+                    • Zipline (₱200)<br>
+                    • Canopy Walk (₱50)<br>
+                    • Horseback riding (₱150-300)<br>
+                    • ATV rides (₱500)<br>
+                    • Swimming pools (₱50)<br>
+                    <strong>Accommodation:</strong> Cottages ₱500-3,000, camping allowed<br>
+                    <strong>Tips:</strong> Bring insect repellent, wear hiking shoes for waterfalls, pack lunch or buy at resort restaurant, go early (opens 6AM) to beat crowds<br><br>
+                    
+                    <strong>CAMPUESTOHAN HIGHLAND RESORT</strong><br>
+                    Cool mountain resort near Talisay, 20 mins from city. Developed by Roxas family.<br>
+                    <strong>Entrance:</strong> ₱100<br>
+                    <strong>Features:</strong> Swimming pools, horseback riding (₱150), zipline (₱200), cottages for picnic<br>
+                    <strong>Best For:</strong> Families, day trips, escaping city heat<br>
+                    <strong>Combine With:</strong> The Ruins visit (10 mins away)<br><br>
+                    
+                    <strong>DANJUGAN ISLAND - Eco-Tourism</strong><br>
+                    43-hectare marine sanctuary and bird sanctuary. Pristine, protected, educational.<br>
+                    <strong>Location:</strong> Cauayan, 2 hours south<br>
+                    <strong>Activities:</strong> Snorkeling (amazing coral!), kayaking, bird watching, marine biology tours<br>
+                    <strong>Cost:</strong> Day trip ₱1,500-2,500 per person (organized tours only)<br>
+                    <strong>Overnight:</strong> ₱3,000+ with meals, limited slots<br>
+                    <strong>Booking:</strong> Through Philippine Reef and Rainforest Conservation Foundation<br>
+                    <strong>Best For:</strong> Nature lovers, divers, eco-conscious travelers<br><br>
+                    
+                    <strong>PUNTA BULATA RESORT</strong><br>
+                    Luxury beach resort in Cauayan, 1.5 hours south. Beautiful sea wall, great diving/snorkeling.<br>
+                    <strong>Room Rates:</strong> ₱5,000-15,000 per night<br>
+                    <strong>Day Use:</strong> ₱500-800 (use of facilities)<br>
+                    <strong>Features:</strong> Infinity pool overlooking sea, dive center, spa, restaurants<br>
+                    <strong>Best For:</strong> Romantic getaways, honeymoons, diving enthusiasts<br><br>
+                    
+                    <strong>SIPALAY - Backpacker Beach Town</strong><br>
+                    3-4 hours south, budget beach destination. Multiple beaches: Punta Ballo, Sugar Beach, Campomanes Bay.<br>
+                    <strong>Accommodation:</strong> ₱500-2,000 per night (beach cottages, hostels)<br>
+                    <strong>Activities:</strong> Island hopping, diving, snorkeling, beach bumming<br>
+                    <strong>Getting There:</strong> Ceres bus from South Terminal (₱150-200, 4 hours)<br>
+                    <strong>Best For:</strong> Budget travelers, divers, multiple days needed<br><br>
+                    
+                    <strong>DON SALVADOR BENEDICTO (DSB)</strong><br>
+                    "Little Baguio of Negros" - mountain town 1.5 hours northeast. Cool climate (18-24°C), pine trees, strawberry farms.<br>
+                    <strong>Activities:</strong> Mountain biking, hiking, farm tours, strawberry picking (Dec-Feb)<br>
+                    <strong>Stay:</strong> Cabins and resorts ₱1,500-4,000<br>
+                    <strong>Best Time:</strong> December-February (coldest, strawberry season)
+                </div>
+                <span class="badge">Beach</span>
+                <span class="badge">Nature</span>
+                <span class="badge">Adventure</span>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🚌</div>
+                    <div class="card-title">Complete Transportation Guide</div>
+                </div>
+                <div class="card-content">
+                    <strong>JEEPNEYS - The Filipino Icon:</strong><br>
+                    Colorful, decorated public utility vehicles. Main transport for locals. Fare: ₱9-12 depending on distance.<br><br>
+                    <strong>Major Routes from City Center:</strong><br>
+                    • <strong>Libertad</strong> - Goes north to shopping areas, terminals<br>
+                    • <strong>Mandalagan</strong> - Northeast route, residential areas<br>
+                    • <strong>Bata</strong> - North route to North Terminal<br>
+                    • <strong>Sum-ag</strong> - South to South Terminal<br>
+                    • <strong>Tangub</strong> - East route<br>
+                    • <strong>Alijis</strong> - Northeast areas<br>
+                    • <strong>Banago</strong> - Port area<br><br>
+                    <strong>How to Ride:</strong><br>
+                    1. Wait at designated stops or wave down on street<br>
+                    2. Tell driver your destination when boarding<br>
+                    3. Pass fare to front (others will help relay!)<br>
+                    4. Say "Lugar lang" (here) or knock on ceiling to stop<br>
+                    5. Pay when getting off (driver will give change)<br>
+                    <strong>Tips:</strong> Have exact change (₱9-12), sit near exit if short trip, hold on tight (can be jerky!), watch for pickpockets in crowded jeeps<br><br>
+                    
+                    <strong>TAXIS - Metered White Cabs:</strong><br>
+                    White taxis with taxi sign on roof. All should use meter.<br>
+                    <strong>Rates:</strong> ₱40 flagdown, then ₱13.50/km thereafter<br>
+                    <strong>Typical Fares:</strong><br>
+                    • Within city center: ₱60-100<br>
+                    • Airport to city: ₱500-700<br>
+                    • To The Ruins: ₱200-300<br>
+                    • To SM/Ayala: ₱80-120<br>
+                    <strong>Important:</strong> ALWAYS insist meter is used! Some drivers ask for "contract" rates - politely decline unless meter is broken. Yellow airport taxis charge more.<br>
+                    <strong>Tipping:</strong> Not required but ₱20-50 appreciated for good service<br>
+                    <strong>Major Taxi Companies:</strong> Metro Taxi (034-434-6777), City Taxi, Airport Taxi<br><br>
+                    
+                    <strong>GRAB & ANGKAS - Ride-Hailing Apps:</strong><br>
+                    <strong>Grab Car:</strong> Like Uber, private cars. Download Grab app, link credit card or use cash. More expensive than taxi but safer, trackable. Typical fare within city: ₱100-150.<br>
+                    <strong>Grab Taxi:</strong> Hails actual taxis through app, still uses meter.<br>
+                    <strong>Angkas:</strong> Motorcycle taxi (habal-habal), solo riders only. MUCH faster in traffic! Cheaper too (₱30-80 within city). Helmets provided. Available via Angkas app or Grab.<br>
+                    <strong>Tips:</strong> Download apps before trip, confirm driver/plate number, rate drivers, use GCash for cashless payment<br><br>
+                    
+                    <strong>TRICYCLES - Neighborhood Transport:</strong><br>
+                    Motorcycle with sidecar, for short distances within barangays. Not allowed on main roads.<br>
+                    <strong>Fare:</strong> ₱10-30, negotiate before boarding<br>
+                    <strong>Capacity:</strong> 2-3 passengers squeezed in<br>
+                    <strong>When to Use:</strong> Getting to small streets, from jeepney stop to hotel, within neighborhoods<br><br>
+                    
+                    <strong>CERES BUS - Long Distance:</strong><br>
+                    Yellow buses, main inter-city transport in Negros.<br>
+                    <strong>Main Terminals:</strong><br>
+                    • <strong>North Terminal</strong> (Bata) - To Silay, Victorias, Cadiz, San Carlos<br>
+                    • <strong>South Terminal</strong> (Libertad) - To Hinigaran, Kabankalan, Sipalay, Dumaguete<br>
+                    <strong>Sample Fares:</strong><br>
+                    • Silay: ₱30<br>
+                    • Talisay: ₱15<br>
+                    • Cadiz: ₱80<br>
+                    • Sipalay: ₱200<br>
+                    • Dumaguete: ₱250<br>
+                    <strong>Types:</strong> Ordinary (non-aircon, cheaper), Air-con (₱10-20 more)<br>
+                    <strong>Tips:</strong> Arrive 30 mins early for long trips, buses leave when full, bring jacket for aircon buses (cold!), luggage stored on roof<br><br>
+                    
+                    <strong>CAR RENTAL:</strong><br>
+                    <strong>Cost:</strong> ₱1,500-3,500 per day depending on car type<br>
+                    <strong>With Driver:</strong> ₱2,500-4,000 per day (8 hours)<br>
+                    <strong>Companies:</strong> Avis (airport), local rental companies, hotels arrange<br>
+                    <strong>Requirements:</strong> Valid license, deposit, insurance<br>
+                    <strong>Best For:</strong> Families, groups, multiple destinations<br>
+                    <strong>Parking:</strong> Malls have parking (₱30-50), street parking available<br><br>
+                    
+                    <strong>HABAL-HABAL - Motorcycle Taxi:</strong><br>
+                    Informal motorcycle rides, common in provinces. Similar to Angkas but unregulated.<br>
+                    <strong>Fare:</strong> Negotiate, usually ₱20-100<br>
+                    <strong>When:</strong> Remote areas, mountains, when no other transport<br>
+                    <strong>Safety:</strong> Wear helmet (should be provided), hold on tight!
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🎭</div>
+                    <div class="card-title">Nightlife & Entertainment</div>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li><strong>Lacson Street</strong> - Main nightlife strip with bars, clubs, restaurants. The place to be on weekends! Popular spots: MO2 Westown Hotel (rooftop bar), Zubuchon, live music venues. Street parties during MassKara.</li>
+                        <li><strong>Goldenfield Commercial Complex</strong> - KTV bars, restaurants, late-night dining. Popular for karaoke nights. Open until 2AM on weekends.</li>
+                        <li><strong>Ayala Capitol Central</strong> - Rooftop bars with city views, chill spots, outdoor dining. More upscale crowd. Great for sunset drinks.</li>
+                        <li><strong>The District North Point</strong> - Newest commercial area with trendy restaurants, cafés, and bars. Instagram-worthy spots.</li>
+                        <li><strong>Cinema:</strong> SM Cinema (8 screens), Ayala Cinema (6 screens), Robinsons Movieworld (4 screens). Latest Hollywood and Filipino films. ₱200-350 per ticket.</li>
+                    </ul>
+                    <strong>Live Music Venues:</strong><br>
+                    • 18th Street Music Bar - Live bands, acoustic sessions<br>
+                    • The Penthouse - Hotel rooftop, jazz and acoustic<br>
+                    • Various hotel bars - L'Fisher, Goldenfield, The Suites<br><br>
+                    
+                    <strong>Bars & Clubs:</strong><br>
+                    • Club 90's - Retro music, dancing, young crowd<br>
+                    • Evo Bar - Electronic music, DJ nights<br>
+                    • Mojitos Bar - Cocktails, relaxed vibe<br>
+                    • Beer Barn - Craft beers, pub food<br><br>
+                    
+                    <strong>Late Night Food:</strong><br>
+                    • Manokan Country - Open until midnight<br>
+                    • 24-hour restaurants: Jollibee, McDonald's (multiple branches)<br>
+                    • Lacson Street food stalls - Tacos, burgers, BBQ until 2AM<br><br>
+                    
+                    <strong>Safety Tips:</strong> Stay in well-lit areas, use Grab for transportation after midnight, drink responsibly, keep valuables secure, travel in groups when possible.
+                </div>
+                <span class="badge">Nightlife</span>
+                <span class="badge">21+</span>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🎨</div>
+                    <div class="card-title">Arts, Culture & Museums</div>
+                </div>
+                <div class="card-content">
+                    <strong>Museums & Galleries:</strong><br>
+                    • <strong>Negros Museum</strong> - Provincial history, sugar industry exhibits, cultural artifacts. Capitol Shopping area. ₱30 entrance. Open Tue-Sun 10AM-6PM.<br>
+                    • <strong>Balay Negrense (Silay)</strong> - Sugar baron lifestyle museum in ancestral house. ₱60 entrance.<br>
+                    • <strong>Bernardino Jalandoni Museum (Silay)</strong> - Art gallery, antiques collection. ₱50 entrance.<br>
+                    • <strong>Orange Gallery</strong> - Contemporary art exhibits, local artists. Free entry. Check schedule.<br><br>
+
+                    <strong>Cultural Shows:</strong><br>
+                    • MassKara Festival performances (October)<br>
+                    • Panaad Festival cultural shows (April)<br>
+                    • Hotel cultural nights (check with major hotels)<br>
+                    • University theater productions<br><br>
+
+                    <strong>Workshops Available:</strong><br>
+                    • Mask-making workshops during MassKara<br>
+                    • Cooking classes (Ilonggo cuisine)<br>
+                    • Dance workshops (traditional Hiligaynon)<br>
+                    • Art classes at galleries (inquire locally)
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">⚽</div>
+                    <div class="card-title">Sports & Recreation</div>
+                </div>
+                <div class="card-content">
+                    <strong>Sports Facilities:</strong><br>
+                    • <strong>Panaad Stadium</strong> - Large sports complex, track and field, football. Host of major events.<br>
+                    • <strong>UNO-R Gym</strong> - Basketball court, hosts MPBL games<br>
+                    • <strong>Paglaum Sports Complex</strong> - Tennis courts, badminton, swimming<br>
+                    • <strong>Golf Clubs:</strong> Bacolod Golf & Country Club (18 holes), Negros Occidental Golf Club<br><br>
+
+                    <strong>Fitness & Wellness:</strong><br>
+                    • Major gyms: Gold's Gym (Ayala), Anytime Fitness (SM, Lacson)<br>
+                    • Yoga studios: Yoga Manila Bacolod, various studios<br>
+                    • Running routes: Capitol Lagoon (5km loop), Lacson Street<br>
+                    • Swimming: Hotel pools (day rates available), Paglaum Complex<br><br>
+
+                    <strong>Outdoor Activities:</strong><br>
+                    • Hiking at Mambukal (7 waterfalls trail)<br>
+                    • Mountain biking in Murcia trails<br>
+                    • Beach volleyball at Lakawon<br>
+                    • Ziplining at Campuestohan<br>
+                    • Diving/Snorkeling at Danjugan Island<br><br>
+
+                    <strong>Fun Runs & Events:</strong> Check local listings for marathon events, color runs, and sports festivals throughout the year.
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>💡 Photo Tip:</strong> The Ruins is magical during golden hour (5-6PM). Capitol Lagoon is best photographed early morning with mist. For heritage houses in Silay, go on weekday mornings when it's less crowded!
+            </div>
+
+            <div class="info-box">
+                <strong>🎉 Festival Calendar:</strong> January (Dinagsa in Cadiz), April (Panaad sa Negros), October (MassKara - 3rd weekend), December (Bacolaodiat). Book accommodations 3-6 months ahead for major festivals!
+            </div>
+        </div>
+
+        <!-- INFO SECTION -->
+        <div id="info" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🚕</div>
+                    <div class="card-title">Getting Around Bacolod</div>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li><strong>Jeepney</strong> - ₱9-12, main mode of transport. Major routes: Libertad, Mandalagan, Bata, Sum-ag, Tangub. Tell the driver your destination. Pay when getting off.</li>
+                        <li><strong>Taxi</strong> - ₱40 flagdown + ₱13.50/km. Always insist on meter. White taxis are metered, avoid "contract" rates unless agreed upfront.</li>
+                        <li><strong>Tricycle</strong> - ₱10-30 for short distances within barangays. Good for small alleys. Negotiate price before boarding.</li>
+                        <li><strong>Grab/Angkas</strong> - Available via app. Angkas (motorcycle) for solo riders, faster in traffic. Grab Car for comfort.</li>
+                        <li><strong>Ceres Bus</strong> - For trips outside city to Silay (₱30), Talisay (₱15), Murcia, and other towns. Main terminals: North Terminal (Bata), South Terminal.</li>
+                        <li><strong>Rent-a-Car</strong> - ₱1,500-2,500/day. Recommended: Avis, Rent-a-Car Bacolod, hotel concierge services.</li>
+                    </ul>
+                    <strong>Tips:</strong> Download Grab app before arrival. Keep small bills (₱20, ₱50) for jeepney fares. Traffic is heaviest 7-9AM and 5-7PM.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">✈️</div>
+                    <div class="card-title">Bacolod-Silay Airport (BCD)</div>
+                </div>
+                <div class="card-content">
+                    <strong>Location:</strong> Silay City, 30-40 mins from downtown Bacolod (depending on traffic)<br>
+                    <strong>Airlines:</strong> Philippine Airlines, Cebu Pacific, AirAsia<br>
+                    <strong>Direct Flights:</strong> Manila (1hr), Cebu (40min), Davao<br>
+                    <strong>Airport to City:</strong><br>
+                    • Airport shuttle/van - ₱200-250 per person (shared)<br>
+                    • Metered taxi - ₱500-700 (whole car)<br>
+                    • Grab - ₱400-600<br>
+                    • Hotel transfers - arranged upon booking<br><br>
+                    <strong>Airport Facilities:</strong> Cafés, pasalubong shops, ATMs, forex, free WiFi<br>
+                    <strong>Tip:</strong> Book flights 2-3 months in advance for MassKara Festival (October)! Prices triple during peak season.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">⛴️</div>
+                    <div class="card-title">Ferry to Bacolod</div>
+                </div>
+                <div class="card-content">
+                    <strong>From Iloilo:</strong><br>
+                    • FastCat/Weesam Express - 1 hour crossing<br>
+                    • Multiple trips daily (6AM-6PM)<br>
+                    • Tourist class ₱350, Business ₱500<br>
+                    • Bacolod port: Banago Wharf<br><br>
+                    <strong>From Manila (Ro-Ro):</strong><br>
+                    • 2Go Travel - 18-20 hours<br>
+                    • Departs Batangas/Manila ports<br>
+                    • Various cabin classes ₱800-3,000<br><br>
+                    <strong>Tip:</strong> Book ferry tickets online to avoid queues. Arrive 30 mins before departure.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🏨</div>
+                    <div class="card-title">Where to Stay in Bacolod</div>
+                </div>
+                <div class="card-content">
+                    <strong>Budget (₱500-1,500):</strong><br>
+                    • Go Hotels Bacolod - Clean, modern, near SM<br>
+                    • RedDoorz locations - Budget-friendly, multiple branches<br>
+                    • Pension Bacolod - Simple, downtown location<br><br>
+                    
+                    <strong>Mid-Range (₱1,500-3,500):</strong><br>
+                    • L'Fisher Hotel - Bacolod landmark, central location<br>
+                    • Seda Capitol Central - Modern, connected to Ayala mall<br>
+                    • Circle Inn - Near attractions, good value<br>
+                    • East West Tourist Inn - Family-run, excellent service<br><br>
+                    
+                    <strong>Luxury (₱3,500+):</strong><br>
+                    • The Suites at Calle Nueva - Boutique hotel, rooftop bar<br>
+                    • Goldenfield Luxury Hotel - Full amenities, spa<br>
+                    • Balay Quince - Heritage boutique hotel<br><br>
+                    
+                    <strong>Best Areas to Stay:</strong><br>
+                    • Lacson Street - Nightlife, restaurants, central<br>
+                    • Capitol Area - Near government center, parks<br>
+                    • Near SM/Ayala - Convenient for shopping, dining<br>
+                    • Mandalagan - Residential, quieter, affordable<br><br>
+                    
+                    <strong>Booking Tips:</strong> Reserve 6+ months early for MassKara Festival. Prices double in October. Many hotels offer free airport transfers with advance booking.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">💬</div>
+                    <div class="card-title">Useful Hiligaynon Phrases</div>
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li><strong>Maayong adlaw!</strong> - Good day! (general greeting)</li>
+                        <li><strong>Maayong aga/hapon/gab-i</strong> - Good morning/afternoon/evening</li>
+                        <li><strong>Salamat (gid)</strong> - Thank you (very much)</li>
+                        <li><strong>Pila ini?</strong> - How much is this?</li>
+                        <li><strong>Diin ang...?</strong> - Where is...?</li>
+                        <li><strong>Namit gid!</strong> - Very delicious!</li>
+                        <li><strong>Ga-ulan</strong> - It's raining</li>
+                        <li><strong>Mainit</strong> - It's hot</li>
+                        <li><strong>Indi</strong> - No</li>
+                        <li><strong>Huo</strong> - Yes</li>
+                        <li><strong>Palihog</strong> - Please</li>
+                        <li><strong>Puwede ba?</strong> - Is it okay? / May I?</li>
+                        <li><strong>Daw ano?</strong> - What's that?</li>
+                        <li><strong>Mahal</strong> - Expensive</li>
+                        <li><strong>Barato</strong> - Cheap</li>
+                    </ul>
+                    Bacolodnons are friendly and appreciate when visitors try speaking Hiligaynon!
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🗣️</div>
+                    <div class="card-title">Complete Hiligaynon Language Guide</div>
+                </div>
+                <div class="card-content">
+                    <strong>LANGUAGE BACKGROUND:</strong><br>
+                    Hiligaynon (also called Ilonggo) is the main language in Western Visayas. In Bacolod, it's mixed with Filipino/Tagalog and English. Most locals speak all three languages! The accent is melodic, with rising-falling tones. Considered one of the "sweetest" sounding Philippine languages.<br><br>
+                    
+                    <strong>ESSENTIAL GREETINGS & COURTESIES:</strong><br>
+                    • <strong>Maayong adlaw!</strong> - Good day! (may-yohng ahd-lao)<br>
+                    • <strong>Maayong aga</strong> - Good morning (may-yohng ah-gah)<br>
+                    • <strong>Maayong hapon</strong> - Good afternoon (may-yohng hah-pon)<br>
+                    • <strong>Maayong gab-i</strong> - Good evening (may-yohng gahb-ee)<br>
+                    • <strong>Kumusta ka?</strong> - How are you? (koo-moos-tah kah)<br>
+                    • <strong>Maayo, salamat</strong> - I'm fine, thank you (may-yoh, sah-lah-maht)<br>
+                    • <strong>Ano ang ngalan mo?</strong> - What's your name? (ah-noh ahng ngah-lahn moh)<br>
+                    • <strong>Ako si...</strong> - I am... (ah-koh see...)<br>
+                    • <strong>Nalipay ako magkakilala ta</strong> - Nice to meet you (nah-lee-pie ah-koh mahg-kah-kee-lah-lah tah)<br><br>
+                    
+                    <strong>POLITE WORDS (VERY IMPORTANT!):</strong><br>
+                    • <strong>Palihog</strong> - Please (pah-lee-hohg) - USE THIS OFTEN!<br>
+                    • <strong>Salamat</strong> - Thank you (sah-lah-maht)<br>
+                    • <strong>Salamat gid</strong> - Thank you very much (sah-lah-maht geed)<br>
+                    • <strong>Pasayloa ko</strong> - Excuse me / Sorry (pah-sigh-loh-ah koh)<br>
+                    • <strong>Indi / Wala</strong> - No (in-dee / wah-lah)<br>
+                    • <strong>Huo / Oo</strong> - Yes (who-oh / oh-oh)<br>
+                    • <strong>Sige</strong> - Okay / Alright (see-geh)<br><br>
+                    
+                    <strong>SHOPPING & MONEY:</strong><br>
+                    • <strong>Pila ini?</strong> - How much is this? (pee-lah ee-nee)<br>
+                    • <strong>Pila ina?</strong> - How much is that? (pee-lah ee-nah)<br>
+                    • <strong>Mahal guid!</strong> - Too expensive! (mah-hahl geed)<br>
+                    • <strong>Barato guid!</strong> - Very cheap! (bah-rah-toh geed)<br>
+                    • <strong>Puwede pa tawad?</strong> - Can you give a discount? (poo-weh-deh pah tah-wahd)<br>
+                    • <strong>Bili ako sini</strong> - I'll buy this (bee-lee ah-koh see-nee)<br>
+                    • <strong>Wala na kwarta ko</strong> - I have no money (wah-lah nah kwahr-tah koh)<br>
+                    • <strong>Sukli</strong> - Change (money back) (sook-lee)<br><br>
+                    
+                    <strong>FOOD & DINING:</strong><br>
+                    • <strong>Namit gid!</strong> - Very delicious! (nah-meet geed) - SAY THIS OFTEN!<br>
+                    • <strong>Gusto ko magkaon</strong> - I want to eat (goos-toh koh mahg-kah-ohn)<br>
+                    • <strong>Ano ang inyo espesyal?</strong> - What's your specialty? (ah-noh ahng een-yoh es-peh-syahl)<br>
+                    • <strong>Pila ang inasal?</strong> - How much is the inasal? (pee-lah ahng ee-nah-sahl)<br>
+                    • <strong>Tubig palihog</strong> - Water please (too-big pah-lee-hohg)<br>
+                    • <strong>Busog na ko</strong> - I'm full (boo-sohg nah koh)<br>
+                    • <strong>Gutom ako</strong> - I'm hungry (goo-tohm ah-koh)<br>
+                    • <strong>Malamig</strong> - Cold (mah-lah-meeg)<br>
+                    • <strong>Mainit</strong> - Hot (my-neet)<br>
+                    • <strong>Tamis</strong> - Sweet (tah-mees)<br>
+                    • <strong>Pait</strong> - Bitter (pah-eet)<br>
+                    • <strong>Asim</strong> - Sour (ah-seem)<br><br>
+                    
+                    <strong>DIRECTIONS & TRANSPORTATION:</strong><br>
+                    • <strong>Diin ang...?</strong> - Where is...? (dee-een ahng)<br>
+                    • <strong>Diin ang banyo?</strong> - Where's the bathroom? (dee-een ahng bahn-yoh)<br>
+                    • <strong>Layo pa ba?</strong> - Is it still far? (lah-yoh pah bah)<br>
+                    • <strong>Duol lang</strong> - Just near (doo-ohl lahng)<br>
+                    • <strong>Lugar lang</strong> - Stop here (loo-gahr lahng) - SAY THIS IN JEEPNEYS!<br>
+                    • <strong>Para!</strong> - Stop! (pah-rah) - also used in jeepneys<br>
+                    • <strong>Tuo / Wala</strong> - Right / Left (too-oh / wah-lah)<br>
+                    • <strong>Diretso</strong> - Straight ahead (dee-ret-soh)<br>
+                    • <strong>Pila pamasahe?</strong> - How much is the fare? (pee-lah pah-mah-sah-heh)<br><br>
+                    
+                    <strong>WEATHER & FEELINGS:</strong><br>
+                    • <strong>Mainit guid!}</strong> - It's very hot! (my-neet geed)<br>
+                    • <strong>Ga-ulan</strong> - It's raining (gah oo-lahn)<br>
+                    • <strong>Mabugnaw</strong> - It's cold (mah-boog-now)<br>
+                    • <strong>Kapoy ako</strong> - I'm tired (kah-poy ah-koh)<br>
+                    • <strong>Masakit</strong> - It hurts / sick (mah-sah-keet)<br>
+                    • <strong>Nalipay ako</strong> - I'm happy (nah-lee-pie ah-koh)<br><br>
+                    
+                    <strong>USEFUL EXPRESSIONS:</strong><br>
+                    • <strong>Puwede ba?</strong> - Is it okay? / May I? (poo-weh-deh bah)<br>
+                    • <strong>Indi ko kahibalo</strong> - I don't know (in-dee koh kah-hee-bah-loh)<br>
+                    • <strong>Wala ko kasabot</strong> - I don't understand (wah-lah koh kah-sah-boht)<br>
+                    • <strong>Maathag ka magsulti?</strong> - Can you speak slowly? (mah-ah-thag kah mahg-sool-tee)<br>
+                    • <strong>English palihog</strong> - English please (een-gleesh pah-lee-hohg)<br>
+                    • <strong>Ano daw?</strong> - What was that? / Huh? (ah-noh dow)<br>
+                    • <strong>Daw ano ini?</strong> - What is this? (dow ah-noh ee-nee)<br>
+                    • <strong>Buhata sang maathag</strong> - Do it slowly/carefully (boo-hah-tah sahng mah-ah-thag)<br>
+                    • <strong>Dali!</strong> - Hurry up! / Come here! (dah-lee)<br>
+                    • <strong>Amo na</strong> - That's it / Done (ah-moh nah)<br>
+                    • <strong>Yara</strong> - There is / Here (yah-rah)<br>
+                    • <strong>Wala</strong> - There isn't / None (wah-lah)<br><br>
+                    
+                    <strong>NUMBERS (1-10):</strong><br>
+                    • <strong>Isa</strong> - One (ee-sah)<br>
+                    • <strong>Duha</strong> - Two (doo-hah)<br>
+                    • <strong>Tatlo</strong> - Three (taht-loh)<br>
+                    • <strong>Apat</strong> - Four (ah-paht)<br>
+                    • <strong>Lima</strong> - Five (lee-mah)<br>
+                    • <strong>Anom</strong> - Six (ah-nohm)<br>
+                    • <strong>Pito</strong> - Seven (pee-toh)<br>
+                    • <strong>Walo</strong> - Eight (wah-loh)<br>
+                    • <strong>Siyam</strong> - Nine (see-yahm)<br>
+                    • <strong>Napulo</strong> - Ten (nah-poo-loh)<br><br>
+                    
+                    <strong>COMMON RESTAURANT ORDERS:</strong><br>
+                    • <strong>Inasal nga paa palihog</strong> - Chicken inasal leg please<br>
+                    • <strong>Inasal nga pecho palihog</strong> - Chicken inasal breast please<br>
+                    • <strong>Unlimited na bugas</strong> - Unlimited rice<br>
+                    • <strong>Dagdag toyo kag kalamansi</strong> - More soy sauce and calamansi<br>
+                    • <strong>Malanggaw ang sabaw</strong> - The soup is bland (needs more flavor)<br>
+                    • <strong>Dagdag asin/paminta</strong> - More salt/pepper<br><br>
+                    
+                    <strong>PRONUNCIATION TIPS:</strong><br>
+                    • "Gid" at end of words = emphasis (very/really)<br>
+                    • "Guid" = variant spelling of "gid"<br>
+                    • Roll your R's slightly<br>
+                    • Emphasis usually on second-to-last syllable<br>
+                    • Speak melodically with rising-falling tones<br>
+                    • Softer consonants than Tagalog<br><br>
+                    
+                    <strong>CULTURAL NOTES:</strong><br>
+                    • Filipinos LOVE when foreigners try speaking local language - even just "salamat" gets big smiles!<br>
+                    • Don't worry about mistakes - locals will help and appreciate the effort<br>
+                    • "Po" and "Opo" (from Tagalog) also used with elders in Bacolod for extra respect<br>
+                    • Pointing with lips instead of fingers is common - don't be surprised!<br>
+                    • Learn "Namit gid!" - you'll use it constantly for food<br>
+                    • "Maayong adlaw" works anytime as general greeting<br><br>
+                    
+                    <strong>SLANG & CASUAL:</strong><br>
+                    • <strong>Baw</strong> - Hey / Dude (casual, between friends)<br>
+                    • <strong>Ayos</strong> - Cool / Great (borrowed from Tagalog)<br>
+                    • <strong>Nami guid bala!</strong> - Really delicious!<br>
+                    • <strong>Paspas!</strong> - Fast/Hurry<br>
+                    • <strong>Hinay-hinay</strong> - Slowly/Carefully<br><br>
+                    
+                    <strong>EMERGENCY PHRASES:</strong><br>
+                    • <strong>Bulig!</strong> - Help! (boo-leeg)<br>
+                    • <strong>Emergensya!</strong> - Emergency! (eh-mehr-hen-syah)<br>
+                    • <strong>Tawag pulis!</strong> - Call the police! (tah-wahg poo-lees)<br>
+                    • <strong>Ospital dali!</strong> - Hospital quickly! (ohs-pee-tahl dah-lee)<br>
+                    • <strong>Masakit ako</strong> - I'm in pain (mah-sah-keet ah-koh)<br><br>
+                    
+                    <strong>PRACTICE CONVERSATIONS:</strong><br><br>
+                    <strong>At the Restaurant:</strong><br>
+                    You: "Maayong hapon! Pila ang inasal?" (Good afternoon! How much is the inasal?)<br>
+                    Staff: "₱120 lang ang paa." (The leg is just ₱120)<br>
+                    You: "Sige, isa ka paa kag unlimited na bugas palihog." (Okay, one leg and unlimited rice please)<br>
+                    [After eating] You: "Namit gid! Salamat!" (Very delicious! Thank you!)<br><br>
+                    
+                    <strong>In a Jeepney:</strong><br>
+                    You: "Pila pamasahe sa SM?" (How much is fare to SM?)<br>
+                    Driver: "Dose." (Twelve pesos)<br>
+                    [At your stop] You: "Lugar lang! Salamat!" (Stop here! Thanks!)<br><br>
+                    
+                    <strong>Shopping:</strong><br>
+                    You: "Pila ini?" (How much is this?)<br>
+                    Vendor: "₱100 na lang." (Just ₱100)<br>
+                    You: "Puwede pa tawad? ₱80?" (Can you give discount? ₱80?)<br>
+                    Vendor: "Sige, ₱90 na final." (Okay, ₱90 final)<br>
+                    You: "Sige, bili ako. Salamat!" (Okay, I'll buy. Thanks!)<br><br>
+                    
+                    Remember: A smile and effort to speak Hiligaynon goes a LONG way in Bacolod! Locals will be delighted and helpful!
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">💰</div>
+                    <div class="card-title">Money & Banking</div>
+                </div>
+                <div class="card-content">
+                    <strong>Currency:</strong> Philippine Peso (₱ or PHP)<br>
+                    <strong>ATMs:</strong> Widely available in malls, banks, major streets<br>
+                    <strong>Banks:</strong> BDO, BPI, Metrobank, PNB, Landbank - all have multiple branches<br>
+                    <strong>Money Changers:</strong> Available at malls, airport, and Lacson Street<br>
+                    <strong>Credit Cards:</strong> Accepted at hotels, malls, major restaurants. Small establishments prefer cash.<br><br>
+                    <strong>Daily Budget Estimates:</strong><br>
+                    • Budget traveler: ₱1,000-1,500 (food, transport, basic activities)<br>
+                    • Mid-range: ₱2,500-4,000 (nice meals, tours, some shopping)<br>
+                    • Luxury: ₱5,000+ (fine dining, private tours, premium experiences)<br><br>
+                    <strong>Tip:</strong> Always carry cash for jeepneys, tricycles, and street food. Keep small bills!
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📱</div>
+                    <div class="card-title">Internet & Mobile</div>
+                </div>
+                <div class="card-content">
+                    <strong>Mobile Networks:</strong> Smart, Globe, DITO<br>
+                    <strong>Tourist SIM:</strong> Available at airport, malls, convenience stores<br>
+                    • Smart - ₱40 (SIM) + ₱99-299 (data loads)<br>
+                    • Globe - ₱40 (SIM) + ₱99-299 (data loads)<br>
+                    • DITO - ₱50 (SIM) + ₱99 (data loads)<br><br>
+                    <strong>WiFi:</strong> Free at hotels, malls, cafés, restaurants<br>
+                    <strong>Coverage:</strong> Good in city proper, spotty in remote beach/mountain areas<br><br>
+                    <strong>Apps to Download:</strong><br>
+                    • Grab - Transport<br>
+                    • GCash - Mobile wallet (very useful!)<br>
+                    • Google Maps - Navigation<br>
+                    • Google Translate - For Hiligaynon phrases
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>⚠️ Safety Tips:</strong> Bacolod is generally very safe compared to other Philippine cities. Keep valuables secure in crowded places. Avoid dark alleys late at night. Use official taxis or Grab. Don't display expensive jewelry or gadgets in public markets. The locals are genuinely friendly - if you need help, just ask!
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📞</div>
+                    <div class="card-title">Important Contacts & Services</div>
+                </div>
+                <div class="card-content">
+                    <strong>Emergency Numbers:</strong>
+                    <ul>
+                        <li><strong>Emergency Hotline:</strong> 911</li>
+                        <li><strong>PNP Bacolod:</strong> (034) 434-5351</li>
+                        <li><strong>Fire Department:</strong> 160 / (034) 433-1190</li>
+                        <li><strong>Ambulance/Red Cross:</strong> 143 / (034) 433-5061</li>
+                    </ul>
+                    <strong>Tourism & Information:</strong>
+                    <ul>
+                        <li><strong>Bacolod Tourism:</strong> (034) 434-9234</li>
+                        <li><strong>DOT Negros:</strong> (034) 433-2515</li>
+                    </ul>
+                    <strong>Major Hospitals:</strong>
+                    <ul>
+                        <li><strong>Riverside Medical Center:</strong> (034) 433-7351 / 709-5555</li>
+                        <li><strong>Corazon Locsin Montelibano Memorial:</strong> (034) 434-5454</li>
+                        <li><strong>Bacolod Adventist Medical Center:</strong> (034) 433-6951</li>
+                        <li><strong>Pablo O. Torre Memorial:</strong> (034) 434-5481</li>
+                    </ul>
+                    <strong>Utilities:</strong>
+                    <ul>
+                        <li><strong>CENECO (Power):</strong> (034) 434-5151</li>
+                        <li><strong>Baciwa (Water):</strong> (034) 435-0344</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🎒</div>
+                    <div class="card-title">What to Pack for Bacolod</div>
+                </div>
+                <div class="card-content">
+                    <strong>Essentials:</strong><br>
+                    • Light, breathable clothing (cotton recommended)<br>
+                    • Sunscreen (SPF 50+) and sunglasses<br>
+                    • Umbrella or light rain jacket<br>
+                    • Comfortable walking shoes<br>
+                    • Insect repellent (for nature trips)<br>
+                    • Reusable water bottle<br>
+                    • Small backpack or daypack<br><br>
+                    
+                    <strong>For Beach Trips:</strong> Swimwear, waterproof bag, rashguard<br>
+                    <strong>For Mountain Trips:</strong> Light jacket, closed shoes, long pants<br>
+                    <strong>For MassKara:</strong> Comfortable clothes, small bag, good walking shoes - you'll be on your feet all day!<br><br>
+                    
+                    <strong>What NOT to bring:</strong> Heavy jackets (it's always warm!), excessive valuables, large amounts of cash (ATMs everywhere)
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🏥</div>
+                    <div class="card-title">Health & Medical Services</div>
+                </div>
+                <div class="card-content">
+                    <strong>Major Hospitals (24/7 Emergency):</strong><br>
+                    • <strong>Riverside Medical Center</strong> - (034) 433-7351 / 709-5555. Full service, modern facility. Lacson Street.<br>
+                    • <strong>Corazon Locsin Montelibano Memorial (CLMMRH)</strong> - (034) 434-5454. Government hospital, affordable. Lacson Street.<br>
+                    • <strong>Bacolod Adventist Medical Center</strong> - (034) 433-6951. Private, quality care. Alijis area.<br>
+                    • <strong>Pablo O. Torre Memorial Hospital</strong> - (034) 434-5481. Government provincial hospital. Gonzaga Street.<br>
+                    • <strong>Doctors' Hospital</strong> - (034) 709-4560. Private specialty hospital.<br><br>
+
+                    <strong>Pharmacies (24-hour branches available):</strong><br>
+                    • Mercury Drug - Multiple branches citywide<br>
+                    • Watsons - SM, Ayala, Robinsons<br>
+                    • Rose Pharmacy - Various locations<br>
+                    • South Star Drug - Local chain<br><br>
+
+                    <strong>Dental Clinics:</strong><br>
+                    • Multiple clinics at SM and Ayala malls<br>
+                    • Emergency dental at major hospitals<br><br>
+
+                    <strong>Health Tips:</strong><br>
+                    • Drink bottled water only<br>
+                    • Bring personal medications from home<br>
+                    • Travel insurance recommended<br>
+                    • Street food is generally safe but start slow<br>
+                    • Sunburn is common - apply sunscreen regularly<br>
+                    • Malaria is NOT a risk in Bacolod city proper<br>
+                    • Dengue mosquitoes active during rainy season - use repellent
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🚗</div>
+                    <div class="card-title">Day Trips from Bacolod</div>
+                </div>
+                <div class="card-content">
+                    <strong>North of Bacolod:</strong><br>
+                    • <strong>Silay City</strong> (30 mins) - Heritage houses, San Diego Cathedral, Balay Negrense. Half-day trip. ₱100-200 transport.<br>
+                    • <strong>Victorias City</strong> (45 mins) - Victorias Milling Company, St. Joseph the Worker Chapel (pink church). ₱150-250.<br>
+                    • <strong>Cadiz City</strong> (2 hrs) - Lakawon Island jump-off, Dinagsa Festival (January). Day trip. ₱300-500 transport.<br><br>
+
+                    <strong>South of Bacolod:</strong><br>
+                    • <strong>Cauayan</strong> (1.5 hrs) - Punta Bulata Resort, beautiful coastline. Day/overnight trip. ₱250-400 transport.<br>
+                    • <strong>Hinigaran</strong> (1 hr) - Hacienda tour, Palaka Falls. ₱200-300.<br>
+                    • <strong>Pulupandan</strong> (1.5 hrs) - Mangrove forest, bird watching. ₱250-350.<br><br>
+
+                    <strong>East (Mountain Areas):</strong><br>
+                    • <strong>Murcia</strong> (45 mins) - Mambukal Resort (7 waterfalls, hot springs, canopy walk). Full day. ₱150-250 transport + ₱50 entrance.<br>
+                    • <strong>Don Salvador Benedicto</strong> (1.5 hrs) - Mountain resort, cool climate, strawberry farms. ₱300-400.<br>
+                    • <strong>Bago City</strong> (30 mins) - Pulupandan Mangrove, Ma-ao Sugar Central. ₱100-150.<br><br>
+
+                    <strong>West (Coastal):</strong><br>
+                    • <strong>Talisay</strong> (20 mins) - The Ruins, Campuestohan Highland, Hacienda tours. Half-day. ₱80-150 transport.<br><br>
+
+                    <strong>Booking Day Tours:</strong> Many hotels and travel agencies offer package tours (₱1,500-3,000 per person with lunch, entrance fees, guide). Or hire private van with driver (₱3,000-5,000 per day for whole group).
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">🌾</div>
+                    <div class="card-title">Sugar Heritage & Plantation Tours</div>
+                </div>
+                <div class="card-content">
+                    <strong>Why Sugar is Important:</strong> Negros Occidental is the "Sugar Bowl of the Philippines" - producing 60% of the country's sugar. The industry shaped Bacolod's wealth, architecture, and culture since Spanish colonial times.<br><br>
+
+                    <strong>Sugar Tours Available:</strong><br>
+                    • <strong>Victorias Milling Company</strong> - Historic sugar mill, St. Joseph Chapel. Tours by appointment. Free but call ahead: (034) 399-8888<br>
+                    • <strong>Hacienda Tours</strong> - Visit working sugar plantations, see harvesting (November-May), meet farmers. Arranged through tourism office or hotels. ₱500-1,500 per person.<br>
+                    • <strong>Sugar Museum (Negros Museum)</strong> - Exhibits on sugar industry history, tools, and impact. Capitol area. ₱30 entrance.<br><br>
+
+                    <strong>Harvest Season:</strong> November to May (best time for plantation tours). October is start of "Milling Season" - see the mills in action!<br><br>
+
+                    <strong>What to Buy:</strong> Organic muscovado sugar, sugar cane juice, artisanal sugar products. Available at pasalubong shops and supermarkets.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">📚</div>
+                    <div class="card-title">Learn More About Bacolod</div>
+                </div>
+                <div class="card-content">
+                    <strong>Recommended Reading:</strong><br>
+                    • "Negros: A Social History" - understanding the province<br>
+                    • "Sugar & Spice" - Negros culture and cuisine<br>
+                    • Local newspapers: The Visayan Daily Star, Negros Daily Bulletin<br><br>
+
+                    <strong>Documentaries:</strong><br>
+                    • "MassKara: Behind the Smiles" - festival history<br>
+                    • "Sugar Children" - about sugar workers<br>
+                    • Various YouTube vlogs about Bacolod travel<br><br>
+
+                    <strong>Social Media:</strong><br>
+                    • Follow @bacolodcityph on Instagram<br>
+                    • Facebook groups: Bacolod Eats, What's Up Bacolod<br>
+                    • #VisitBacolod #MassKaraFestival #BacolodFood<br><br>
+
+                    <strong>Local Influences:</strong><br>
+                    • Spanish colonial heritage (400+ years)<br>
+                    • American period influences (early 1900s)<br>
+                    • Chinese-Filipino merchant culture<br>
+                    • Indigenous Visayan traditions<br>
+                    • Modern Filipino cosmopolitan lifestyle
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">♻️</div>
+                    <div class="card-title">Responsible Tourism Tips</div>
+                </div>
+                <div class="card-content">
+                    <strong>Be a Responsible Visitor:</strong><br>
+                    • Respect local customs and dress modestly in churches<br>
+                    • Ask permission before photographing people<br>
+                    • Don't litter - use trash bins or take trash with you<br>
+                    • Support local businesses and buy from small vendors<br>
+                    • Bargain politely at markets (but hotels/restaurants are fixed price)<br>
+                    • Learn basic Hiligaynon phrases - locals appreciate the effort!<br>
+                    • Tip service workers (10-15% in restaurants, ₱20-50 for helpers)<br>
+                    • Use refillable water bottles instead of buying plastic<br>
+                    • Choose eco-tourism operators for nature trips<br>
+                    • Be mindful of noise, especially near residential areas<br>
+                    • Report any scams or issues to tourism office<br><br>
+
+                    <strong>Cultural Sensitivity:</strong><br>
+                    • Filipinos are indirect and polite - loud confrontation is avoided<br>
+                    • "Po" and "Opo" show respect to elders<br>
+                    • Pointing with lips (not fingers) is common here!<br>
+                    • Taking shoes off when entering homes<br>
+                    • Food is central to hospitality - refusing offered food can seem rude<br>
+                    • "Filipino time" - events may start 15-30 mins late (except church!)<br><br>
+
+                    <strong>Environmental Care:</strong><br>
+                    • Don't touch or damage coral when snorkeling/diving<br>
+                    • Stay on marked trails in nature areas<br>
+                    • Don't feed wild animals<br>
+                    • Properly dispose of cigarette butts<br>
+                    • Choose reef-safe sunscreen for beach trips
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="bottom-nav-item active" onclick="showSection('home')">
+            <span class="bottom-nav-icon">🏠</span>
+            <div class="bottom-nav-label">Home</div>
+        </div>
+        <div class="bottom-nav-item" onclick="showSection('food')">
+            <span class="bottom-nav-icon">🍴</span>
+            <div class="bottom-nav-label">Kain</div>
+        </div>
+        <div class="bottom-nav-item" onclick="showSection('places')">
+            <span class="bottom-nav-icon">📍</span>
+            <div class="bottom-nav-label">Lugar</div>
+        </div>
+        <div class="bottom-nav-item" onclick="showSection('info')">
+            <span class="bottom-nav-icon">ℹ️</span>
+            <div class="bottom-nav-label">Info</div>
+        </div>
+    </div>
+
+    <script>
+        // Section navigation handler
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update top nav tabs
+            const navTabs = document.querySelectorAll('.nav-tab');
+            navTabs.forEach(tab => tab.classList.remove('active'));
+            
+            const tabMap = {
+                'home': 0,
+                'food': 1,
+                'places': 2,
+                'info': 3
+            };
+            navTabs[tabMap[sectionId]].classList.add('active');
+            
+            // Update bottom nav
+            const bottomNavItems = document.querySelectorAll('.bottom-nav-item');
+            bottomNavItems.forEach(item => item.classList.remove('active'));
+            bottomNavItems[tabMap[sectionId]].classList.add('active');
+            
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Prevent default touch behaviors for better UX
+        document.addEventListener('touchstart', function() {}, { passive: true });
+        
+        // Add active state feedback for all clickable elements
+        const clickables = document.querySelectorAll('.card, .quick-link, .emergency-btn');
+        clickables.forEach(element => {
+            element.addEventListener('touchstart', function() {
+                this.style.opacity = '0.8';
+            });
+            element.addEventListener('touchend', function() {
+                this.style.opacity = '1';
+            });
+        });
+    </script>
+</body>
+</html>
